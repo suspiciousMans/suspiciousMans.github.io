@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { projects } from "../data/projects.js";
 import features from "../data/features.js";
 import { useThemeVersion } from "../theme.js";
-import { isStandalone } from "../components/SmartLink.jsx";
+import { isAway, isStandalone } from "../components/SmartLink.jsx";
 import { asset, build } from "../base.js";
 
 // Keeps one 3D room alive behind the whole app, so moving between the main
@@ -13,6 +13,13 @@ import { asset, build } from "../base.js";
 
 const Ctx = createContext(null);
 const STATIONS = { "/": "home", "/index.html": "home", "/projects.html": "work", "/play.html": "work", "/lab.html": "lab", "/about.html": "about" };
+
+function visit(href) {
+    const a = document.createElement("a");
+    a.href = build(href);
+    if (isAway(href)) Object.assign(a, { target: "_blank", rel: "noopener" });
+    a.click();
+}
 
 export function WatchRoom({ children }) {
     const canvas = useRef(null);
@@ -40,7 +47,7 @@ export function WatchRoom({ children }) {
     go.current = (pick, touch) => {
         const r = room.current;
         const open = (href, from) => {
-            if (isStandalone(href)) return build(href) === href ? location.assign(href) : window.open(build(href), "_blank", "noopener");
+            if (isStandalone(href)) return visit(href);
             r.dive(from, () => navigate(href));
         };
         const openLab = () => open("/lab/" + features[labRef.current].slug, { id: "lab" });
@@ -50,7 +57,7 @@ export function WatchRoom({ children }) {
             case "eye":
                 return r.focus && wanted.current === "work" ? open(r.focus.href, pick) : undefined;
             case "link":
-                return isStandalone(pick.href) ? open(pick.href) : navigate(pick.href);
+                return isStandalone(pick.href) ? visit(pick.href) : navigate(pick.href);
             case "lab":
                 return navigate("/lab.html");
             case "about":

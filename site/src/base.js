@@ -7,7 +7,7 @@ export function asset(path) {
     return PREVIEW ? "." + path : path;
 }
 
-// The big game builds aren't copied into the preview, so it borrows the live ones.
+// AutoCode is too big to copy into the preview, so it borrows the live one.
 export function build(path) {
-    return PREVIEW ? LIVE + path : path;
+    return PREVIEW ? (path.startsWith("/autocode/") ? LIVE + path : asset(path)) : path;
 }

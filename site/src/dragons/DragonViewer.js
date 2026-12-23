@@ -145,15 +145,18 @@ export class DragonViewer {
                 t.magFilter = t.minFilter = NearestFilter;
                 t.generateMipmaps = false;
                 t.colorSpace = LinearSRGBColorSpace;
+                t.repeat.y = 1 / 4;
                 return t;
             }));
         return this.textures.get(id);
     }
 
+    // `color` is 0 to 3: each kind's four skins are stacked in one image.
     async show(kind, color) {
-        const want = (this.want = kind + "-" + color);
-        const [m, t] = await Promise.all([this.model(kind), this.texture(want)]);
+        const want = (this.want = kind + color);
+        const [m, t] = await Promise.all([this.model(kind), this.texture(kind)]);
         if (this.want !== want || this.gone) return;
+        t.offset.y = 1 - (color + 1) / 4;
         m.material.map = t;
         m.material.needsUpdate = true;
         if (this.current !== m) {

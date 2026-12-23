@@ -2,6 +2,7 @@
 // unknown addresses get 404.html with a 404).   node scripts/serve.mjs dist 4173
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
+import { gzipSync } from "node:zlib";
 import { extname, join, normalize } from "node:path";
 
 const [dir = "dist", port = 4173] = process.argv.slice(2);
@@ -14,6 +15,9 @@ createServer(async (req, res) => {
     for (const p of [path, path + ".html", join(path, "index.html")]) if (!file && (await isFile(p))) file = p;
     const code = file ? 200 : 404;
     file ||= join(dir, "404.html");
-    res.writeHead(code, { "content-type": TYPES[extname(file)] || "application/octet-stream" });
-    res.end(await readFile(file));
+    const type = TYPES[extname(file)] || "application/octet-stream";
+    const zip = /text|json|xml|wasm/.test(type);
+    const body = await readFile(file);
+    res.writeHead(code, { "content-type": type, ...(zip && { "content-encoding": "gzip" }) });
+    res.end(zip ? gzipSync(body, { level: 6 }) : body);
 }).listen(+port, () => console.log(`http://localhost:${port}`));

@@ -145,7 +145,7 @@ if (!only || only === "room") {
         await page.goto(URL_ + path, { waitUntil: "load" });
         await page.waitForFunction(() => window.__room, null, { timeout: 60000 });
         await page.waitForTimeout(4000);
-        // One-bit, ink on transparent.
+        // Ink on transparent, in the room's three tones (quality 1 is lossless).
         const b64 = await page.evaluate(() => {
             const r = window.__room;
             r.post.uniforms.cell.value = 3;
@@ -159,11 +159,12 @@ if (!only || only === "room") {
             x.drawImage(src, 0, 0);
             const d = x.getImageData(0, 0, c.width, c.height);
             for (let i = 0; i < d.data.length; i += 4) {
-                d.data[i + 3] = d.data[i];
+                const v = d.data[i];
+                d.data[i + 3] = v < 40 ? 0 : v < 160 ? 80 : 255;
                 d.data[i] = d.data[i + 1] = d.data[i + 2] = 255;
             }
             x.putImageData(d, 0, 0);
-            return c.toDataURL("image/webp", 0.5).split(",")[1];
+            return c.toDataURL("image/webp", 1).split(",")[1];
         });
         await writeFile(join(out, "room", name + ".webp"), Buffer.from(b64, "base64"));
         console.log("room/" + name, Math.round((b64.length * 0.75) / 1024) + "K");

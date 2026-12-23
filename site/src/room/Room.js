@@ -476,7 +476,7 @@ export class Room {
                     : { pos: V(0, 1.72, 1.32 + (wide - 1) * 1.6), look: V(0, 1.58, -1.4), fov: 54 };
             case "lab": {
                 this.terminal.updateWorldMatrix(true, false);
-                const d = tall ? 1.3 : 0.86 + (wide - 1) * 0.3;
+                const d = tall ? 1.12 : 0.86 + (wide - 1) * 0.3;
                 const y = tall ? 0.34 : 0.4;
                 return {
                     pos: this.terminal.localToWorld(V(0, y + 0.1, d)),

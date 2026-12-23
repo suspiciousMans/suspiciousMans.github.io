@@ -15,5 +15,7 @@ export default defineConfig(({ mode }) => ({
         // "app", because /assets/ holds files shared with the standalone pages.
         assetsDir: "app",
         chunkSizeWarningLimit: 6000,
+        // the preview has a limit on how many files it can hold
+        rollupOptions: mode === "preview" ? { output: { manualChunks: (id) => (id.includes("/src/features/") ? "toys" : undefined) } } : {},
     },
 }));

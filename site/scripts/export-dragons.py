@@ -2,7 +2,7 @@
 
 Usage: python3 scripts/export-dragons.py <path to the sofy-dragons repo>
 Writes public/sofy-dragons/<kind>.json (one box tree, plus rotations and positions for each pose)
-and public/sofy-dragons/<kind>-<color>.png, and src/data/dragons.json.
+and public/sofy-dragons/<kind>.png (its four colors stacked top to bottom), and src/data/dragons.json.
 Models and textures are based on Ice and Fire (LGPL-3.0); see the credits on the page.
 """
 import json, os, re, sys, zipfile
@@ -46,12 +46,18 @@ for m in re.finditer(r'^    [A-Z_]+\("(\w+)", "([^"]+)", (true|false), 0x(\w{6})
         poses[pose] = [r2((byname.get(c["name"]) or c)["position"]) + r2((byname.get(c["name"]) or c)["rotation"]) for c, _ in base]
     json.dump({"tex": [model["textureWidth"], model["textureHeight"]], "boxes": boxes, "poses": poses},
               open(f"{out}/{kind}.json", "w"), separators=(",", ":"))
+    skins = []
     for cid, _ in colors:
         t = Image.open(f"{A}/textures/entity/{kind}dragon/{cid}_5.png").convert("RGBA")
         eyes = f"{A}/textures/entity/{kind}dragon/{cid}_5_eyes.png"
         if os.path.exists(eyes):
             t = Image.alpha_composite(t, Image.open(eyes).convert("RGBA"))
-        t.save(f"{out}/{kind}-{cid}.png")
+        skins.append(t)
+    w, h = skins[0].size
+    sheet = Image.new("RGBA", (w, h * len(skins)))
+    for i, t in enumerate(skins):
+        sheet.paste(t, (0, h * i))
+    sheet.save(f"{out}/{kind}.png", optimize=True)
     paras = [" ".join(p.split("\n")) for p in re.sub(r"<item>.*\n", "", open(f"{A}/lang/bestiary/en_us_0/sofy_{kind}_0.txt").read()).split("\n\n") if p.strip()]
     paras = [p.strip() for p in paras]
     g = lambda pre: next((p[len(pre):].strip() for p in paras if p.startswith(pre)), "")

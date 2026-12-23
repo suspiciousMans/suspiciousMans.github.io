@@ -46,7 +46,7 @@ export default function SofyDragons() {
             .then(({ DragonViewer }) => {
                 if (gone) return;
                 viewer.current = new DragonViewer(canvas.current, { reduced: matchMedia("(prefers-reduced-motion: reduce)").matches });
-                viewer.current.show(FIRST.id, FIRST.colors[0].id);
+                viewer.current.show(FIRST.id, 0);
                 if (window.__roomTest) window.__viewer = viewer.current;
             })
             .catch(() => setFailed(true));
@@ -58,7 +58,7 @@ export default function SofyDragons() {
     }, []);
 
     useEffect(() => {
-        viewer.current?.show(kind.id, color.id);
+        viewer.current?.show(kind.id, Math.max(0, kind.colors.indexOf(color)));
     }, [kind, color]);
     useEffect(() => {
         viewer.current?.setPose(pose);

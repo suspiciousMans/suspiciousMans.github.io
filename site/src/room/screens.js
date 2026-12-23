@@ -308,9 +308,9 @@ export function drawCork(ctx, onload) {
         ctx.restore();
         pins.push([x, y - nh / 2 + 10]);
     };
-    photo("/assets/img/dreamscape/mycelium-grove.jpg", "DREAMSCAPE", 210, 230, 300, -0.07);
+    photo("/assets/work/dreamscape.webp", "DREAMSCAPE", 210, 230, 300, -0.07);
     photo("/assets/work/hex-colony.webp", "HEX COLONY", 1010, 210, 290, 0.06);
-    photo("/assets/img/autocode-preview.png", "AUTOCODE", 1000, 600, 270, -0.05);
+    photo("/assets/work/autocode.webp", "AUTOCODE", 1000, 600, 270, -0.05);
     photo("/assets/work/oxidized.webp", "OXIDIZED", 230, 620, 270, 0.08);
     note(["who keeps", "writing Rust", "at 3 AM?"], 600, 640, 270, -0.03);
     // the suspect
