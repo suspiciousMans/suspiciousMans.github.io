@@ -2,6 +2,7 @@
  {
   "id": "void",
   "name": "Void",
+  "tier": "epic",
   "dark": "#14081f",
   "glow": "#9b4dff",
   "colors": [
@@ -23,12 +24,18 @@
    }
   ],
   "about": "A dark, star-flecked beast that seems to swallow light. It lifts its prey into the air.",
-  "home": "The End, among the outer islands. A rare few roost on Overworld mountains.",
-  "breath": "Void breath tears at the target and leaves it floating, helpless."
+  "home": "The End, among the outer islands. A rare few roost on Overworld mountains",
+  "breath": "Void breath tears at the target and leaves it floating, helpless.",
+  "moves": [
+   "Blink",
+   "Singularity"
+  ],
+  "hatch": "Place the egg in the End, or on end stone or obsidian anywhere."
  },
  {
   "id": "venom",
   "name": "Venom",
+  "tier": "common",
   "dark": "#1d3313",
   "glow": "#9be02a",
   "colors": [
@@ -50,12 +57,18 @@
    }
   ],
   "about": "A lean, green hunter with dripping fangs.",
-  "home": "Swamps and jungles of the Overworld.",
-  "breath": "Venom breath poisons everything it touches."
+  "home": "Swamps and jungles of the Overworld",
+  "breath": "Venom breath poisons everything it touches.",
+  "moves": [
+   "Antivenom",
+   "Plague Cloud"
+  ],
+  "hatch": "Place the egg on mud, moss, podzol, mycelium, slime or rooted dirt."
  },
  {
   "id": "tide",
   "name": "Tide",
+  "tier": "uncommon",
   "dark": "#0b2440",
   "glow": "#3fd0d4",
   "colors": [
@@ -77,12 +90,18 @@
    }
   ],
   "about": "A sleek sea dragon that swims as well as it flies.",
-  "home": "Beaches, shores and mangrove swamps.",
-  "breath": "Tide breath is a crushing jet of water that slows and pushes foes away."
+  "home": "Beaches, shores and mangrove swamps",
+  "breath": "Tide breath is a crushing jet of water that slows and pushes foes away.",
+  "moves": [
+   "Tidecall",
+   "Tidal Wave"
+  ],
+  "hatch": "Drop the egg into water."
  },
  {
   "id": "crystal",
   "name": "Crystal",
+  "tier": "uncommon",
   "dark": "#e9e0f5",
   "glow": "#c77dff",
   "colors": [
@@ -104,12 +123,18 @@
    }
   ],
   "about": "Its scales grow like geodes and glitter in torchlight.",
-  "home": "Caves and high frozen peaks.",
-  "breath": "Crystal breath fires shards that make foes glow and pierce armor."
+  "home": "Caves and high frozen peaks",
+  "breath": "Crystal breath fires shards that make foes glow and pierce armor.",
+  "moves": [
+   "Prism Shield",
+   "Shard Storm"
+  ],
+  "hatch": "Place the egg on amethyst or calcite, or underground below y 0 with no sky."
  },
  {
   "id": "sand",
   "name": "Sand",
+  "tier": "common",
   "dark": "#d9b56c",
   "glow": "#8a5a2b",
   "colors": [
@@ -131,12 +156,18 @@
    }
   ],
   "about": "A dune-colored dragon that hides by burying itself.",
-  "home": "Deserts and badlands.",
-  "breath": "Sand breath is a blinding sandstorm."
+  "home": "Deserts and badlands",
+  "breath": "Sand breath is a blinding sandstorm.",
+  "moves": [
+   "Sand Veil",
+   "Quicksand"
+  ],
+  "hatch": "Place the egg on sand or sandstone in daylight under open sky."
  },
  {
   "id": "magma",
   "name": "Magma",
+  "tier": "uncommon",
   "dark": "#2b1d1a",
   "glow": "#ff6a00",
   "colors": [
@@ -158,12 +189,18 @@
    }
   ],
   "about": "A cracked, glowing dragon with molten blood.",
-  "home": "The Nether, with a rarer few in the Overworld badlands and savanna.",
-  "breath": "Magma breath sets everything ablaze."
+  "home": "The Nether, with a rarer few in the Overworld badlands and savanna",
+  "breath": "Magma breath sets everything ablaze.",
+  "moves": [
+   "Molten Hide",
+   "Eruption"
+  ],
+  "hatch": "Put the egg in lava, or on a magma block."
  },
  {
   "id": "verdant",
   "name": "Verdant",
+  "tier": "common",
   "dark": "#2f5a1e",
   "glow": "#c5e86c",
   "colors": [
@@ -185,12 +222,18 @@
    }
   ],
   "about": "A leafy, gentle-looking dragon covered in moss.",
-  "home": "Forests, meadows and jungles.",
-  "breath": "Verdant breath roots foes in place with thorny vines."
+  "home": "Forests, meadows and jungles",
+  "breath": "Verdant breath roots foes in place with thorny vines.",
+  "moves": [
+   "Regrowth",
+   "Entangle"
+  ],
+  "hatch": "Place the egg on grass, moss or rooted dirt under open sky."
  },
  {
   "id": "shadow",
   "name": "Shadow",
+  "tier": "uncommon",
   "dark": "#0a0710",
   "glow": "#5a3a7a",
   "colors": [
@@ -212,12 +255,18 @@
    }
   ],
   "about": "A night-black stalker that is nearly invisible in the dark.",
-  "home": "The Undergarden, with a rarer few in Overworld dark forests.",
-  "breath": "Shadow breath blinds and drains its prey."
+  "home": "The Undergarden, with a rarer few in Overworld dark forests",
+  "breath": "Shadow breath blinds and drains its prey.",
+  "moves": [
+   "Shadowmeld",
+   "Nightfall"
+  ],
+  "hatch": "Keep the egg in total darkness, or outside on a new-moon night with no light."
  },
  {
   "id": "bone",
   "name": "Bone",
+  "tier": "rare",
   "dark": "#e8e0c8",
   "glow": "#3a3428",
   "colors": [
@@ -239,12 +288,18 @@
    }
   ],
   "about": "A skeletal dragon wrapped in ossified scales.",
-  "home": "The Nether soul valleys, with a rarer few in the Overworld.",
-  "breath": "Bone breath withers anything it hits."
+  "home": "The Nether soul valleys, with a rarer few in the Overworld",
+  "breath": "Bone breath withers anything it hits.",
+  "moves": [
+   "Bone Armor",
+   "Grave Rising"
+  ],
+  "hatch": "Place the egg on a bone block, soul sand or soul soil."
  },
  {
   "id": "plague",
   "name": "Plague",
+  "tier": "uncommon",
   "dark": "#4a4a1c",
   "glow": "#9a3a5a",
   "colors": [
@@ -266,12 +321,18 @@
    }
   ],
   "about": "A sickly dragon trailing clouds of spores.",
-  "home": "Swamps, mushroom fields and birch forests.",
-  "breath": "Plague breath starves and weakens anything in its cloud."
+  "home": "Swamps, mushroom fields and birch forests",
+  "breath": "Plague breath starves and weakens anything in its cloud.",
+  "moves": [
+   "Miasma Ward",
+   "Pestilence"
+  ],
+  "hatch": "Place the egg on mycelium, podzol or mushroom blocks."
  },
  {
   "id": "echo",
   "name": "Echo",
+  "tier": "rare",
   "dark": "#062430",
   "glow": "#1fd6d6",
   "colors": [
@@ -293,12 +354,18 @@
    }
   ],
   "about": "A blind dragon that hunts by sound, like a warden with wings.",
-  "home": "The Otherside, with a rarer few in the deep dark.",
-  "breath": "Echo breath is a sonic blast that ignores armor."
+  "home": "The Otherside, with a rarer few in the deep dark",
+  "breath": "Echo breath is a sonic blast that ignores armor.",
+  "moves": [
+   "Echolocate",
+   "Sonic Boom"
+  ],
+  "hatch": "Place the egg on sculk, a sculk catalyst or a shrieker."
  },
  {
   "id": "storm",
   "name": "Storm",
+  "tier": "common",
   "dark": "#3a4454",
   "glow": "#c8e0ff",
   "colors": [
@@ -320,12 +387,18 @@
    }
   ],
   "about": "A crackling dragon that calls rain wherever it flies.",
-  "home": "Plains and savannas.",
-  "breath": "Storm breath hurls foes away and shocks anything wet."
+  "home": "Plains and savannas",
+  "breath": "Storm breath hurls foes away and shocks anything wet.",
+  "moves": [
+   "Tailwind",
+   "Call the Storm"
+  ],
+  "hatch": "Leave the egg outside while it rains or thunders."
  },
  {
   "id": "solar",
   "name": "Solar",
+  "tier": "rare",
   "dark": "#ffd24a",
   "glow": "#ff6a1a",
   "colors": [
@@ -347,12 +420,18 @@
    }
   ],
   "about": "A radiant, golden dragon that glows like the sun.",
-  "home": "The Aether, with a rarer few in deserts and badlands.",
-  "breath": "Solar breath burns the undead and makes foes glow."
+  "home": "The Aether, with a rarer few in deserts and badlands",
+  "breath": "Solar breath burns the undead and makes foes glow.",
+  "moves": [
+   "Sunshield",
+   "Solar Flare"
+  ],
+  "hatch": "Leave the egg in daylight under open sky with no rain."
  },
  {
   "id": "aurora",
   "name": "Aurora",
+  "tier": "uncommon",
   "dark": "#0e1a3a",
   "glow": "#5affb0",
   "colors": [
@@ -374,12 +453,18 @@
    }
   ],
   "about": "Its scales shimmer with the northern lights.",
-  "home": "Snowy tundras and frozen peaks.",
-  "breath": "Aurora breath freezes and dazzles its prey."
+  "home": "Snowy tundras and frozen peaks",
+  "breath": "Aurora breath freezes and dazzles its prey.",
+  "moves": [
+   "Northern Lights",
+   "Starfall"
+  ],
+  "hatch": "Place the egg on snow or ice at night under open sky."
  },
  {
   "id": "gale",
   "name": "Gale",
+  "tier": "uncommon",
   "dark": "#dfeef8",
   "glow": "#7aa8c8",
   "colors": [
@@ -401,12 +486,18 @@
    }
   ],
   "about": "A light, fast dragon that rides the wind.",
-  "home": "The Aether, with a rarer few on windswept hills.",
-  "breath": "Gale breath is a cutting gust that throws foes into the air."
+  "home": "The Aether, with a rarer few on windswept hills",
+  "breath": "Gale breath is a cutting gust that throws foes into the air.",
+  "moves": [
+   "Updraft",
+   "Cyclone"
+  ],
+  "hatch": "Hatch the egg high up: y 140 or more, under open sky."
  },
  {
   "id": "chorus",
   "name": "Chorus",
+  "tier": "epic",
   "dark": "#8a5c98",
   "glow": "#f3dcf7",
   "colors": [
@@ -428,12 +519,18 @@
    }
   ],
   "about": "A purple dragon that blinks from place to place.",
-  "home": "The End, around chorus forests.",
-  "breath": "Chorus breath teleports whatever it hits."
+  "home": "The End, around chorus forests",
+  "breath": "Chorus breath teleports whatever it hits.",
+  "moves": [
+   "Phase Step",
+   "Scatter"
+  ],
+  "hatch": "Hatch the egg in the End, or with chorus plants within 3 blocks."
  },
  {
   "id": "seraph",
   "name": "Seraph",
+  "tier": "legendary",
   "dark": "#fffbea",
   "glow": "#ffd84a",
   "colors": [
@@ -455,12 +552,18 @@
    }
   ],
   "about": "A winged, haloed dragon of light, deadly to the undead.",
-  "home": "The Aether, high among the floating islands.",
-  "breath": "Seraph breath is holy light that smites the undead."
+  "home": "The Aether, high among the floating islands",
+  "breath": "Seraph breath is holy light that smites the undead.",
+  "moves": [
+   "Blessing",
+   "Judgment Ray"
+  ],
+  "hatch": "Hatch the egg in the Aether, or at y 200 or more in daytime sun."
  },
  {
   "id": "leviathan",
   "name": "Leviathan",
+  "tier": "epic",
   "dark": "#0a1a30",
   "glow": "#3ac8c8",
   "colors": [
@@ -482,12 +585,18 @@
    }
   ],
   "about": "A huge sea serpent-dragon that drags prey into whirlpools.",
-  "home": "Deep and frozen oceans.",
-  "breath": "Leviathan breath pulls foes in and drowns them."
+  "home": "Deep and frozen oceans",
+  "breath": "Leviathan breath pulls foes in and drowns them.",
+  "moves": [
+   "Deep Dive",
+   "Maelstrom"
+  ],
+  "hatch": "Sink the egg in water with at least 3 blocks of water above it."
  },
  {
   "id": "gloom",
   "name": "Gloom",
+  "tier": "epic",
   "dark": "#1a2a2e",
   "glow": "#6affd8",
   "colors": [
@@ -509,12 +618,18 @@
    }
   ],
   "about": "A pale dragon with a glowing lure, like an anglerfish.",
-  "home": "The Undergarden.",
-  "breath": "Gloom breath blinds and marks its prey with a glow."
+  "home": "The Undergarden",
+  "breath": "Gloom breath blinds and marks its prey with a glow.",
+  "moves": [
+   "Lurelight",
+   "Blackout"
+  ],
+  "hatch": "Hatch the egg in the Undergarden, or anywhere dark (light 5 or less) with no sky."
  },
  {
   "id": "liminal",
   "name": "Liminal",
+  "tier": "legendary",
   "dark": "#d8cc8a",
   "glow": "#5a5640",
   "colors": [
@@ -536,12 +651,18 @@
    }
   ],
   "about": "A flat, pale dragon that appears behind you when you look away.",
-  "home": "The Threshold's pale offices and empty halls.",
-  "breath": "Liminal breath flickers the lights and drains the mind."
+  "home": "The Threshold's pale offices and empty halls",
+  "breath": "Liminal breath flickers the lights and drains the mind.",
+  "moves": [
+   "Noclip",
+   "Lights Out"
+  ],
+  "hatch": "Hatch the egg in the Threshold, or in a lamp-lit room (light 10 or more) with no sky."
  },
  {
   "id": "hoard",
   "name": "Hoard",
+  "tier": "legendary",
   "dark": "#6a4a1a",
   "glow": "#ffd23a",
   "colors": [
@@ -563,12 +684,18 @@
    }
   ],
   "about": "A greedy dragon plated in coins. Its charge steals an item from you.",
-  "home": "The Threshold's endless storage. It hides in piles of chests.",
-  "breath": "Hoard breath is molten gold. Kill it to get your stolen item back."
+  "home": "The Threshold's endless storage. It hides in piles of chests",
+  "breath": "Hoard breath is molten gold. Kill it to get your stolen item back.",
+  "moves": [
+   "Gold Plating",
+   "Midas Rain"
+  ],
+  "hatch": "Place the egg on a gold block, raw gold or gold pile, or hatch it in the Threshold."
  },
  {
   "id": "abyssal",
   "name": "Abyssal",
+  "tier": "legendary",
   "dark": "#0a1418",
   "glow": "#29dfeb",
   "colors": [
@@ -590,12 +717,18 @@
    }
   ],
   "about": "An eyeless deep-dark dragon that tracks anyone who doesn't sneak.",
-  "home": "The Otherside.",
-  "breath": "Abyssal breath is a sonic pulse that ignores armor."
+  "home": "The Otherside",
+  "breath": "Abyssal breath is a sonic pulse that ignores armor.",
+  "moves": [
+   "Hush",
+   "Deep Pulse"
+  ],
+  "hatch": "Hatch the egg in the Otherside, or on sculk below y 0."
  },
  {
   "id": "infernal",
   "name": "Infernal",
+  "tier": "rare",
   "dark": "#1a1010",
   "glow": "#ff4a0a",
   "colors": [
@@ -617,12 +750,18 @@
    }
   ],
   "about": "A fireproof dragon of black stone and hellfire.",
-  "home": "The Nether wastes and basalt deltas.",
-  "breath": "Infernal breath scorches armor and sets foes ablaze."
+  "home": "The Nether wastes and basalt deltas",
+  "breath": "Infernal breath scorches armor and sets foes ablaze.",
+  "moves": [
+   "Hellhide",
+   "Eruption Ring"
+  ],
+  "hatch": "Hatch the egg in the Nether, or in fire on netherrack."
  },
  {
   "id": "soul",
   "name": "Soul",
+  "tier": "rare",
   "dark": "#2a2018",
   "glow": "#4ae0ff",
   "colors": [
@@ -644,12 +783,18 @@
    }
   ],
   "about": "A ghostly blue dragon that heals by burning souls.",
-  "home": "The soul sand valleys of the Nether.",
-  "breath": "Soul breath is blue soul fire that heals the dragon as it burns."
+  "home": "The soul sand valleys of the Nether",
+  "breath": "Soul breath is blue soul fire that heals the dragon as it burns.",
+  "moves": [
+   "Soul Veil",
+   "Soul Harvest"
+  ],
+  "hatch": "Keep the egg within 2 blocks of soul fire, a soul campfire, lantern or torch."
  },
  {
   "id": "fungal",
   "name": "Fungal",
+  "tier": "rare",
   "dark": "#5a0a14",
   "glow": "#2ab8a0",
   "colors": [
@@ -671,7 +816,1629 @@
    }
   ],
   "about": "A mushroom-capped dragon that burrows and spreads spores.",
-  "home": "Crimson and warped forests of the Nether.",
-  "breath": "Fungal breath poisons foes and roots them to the ground."
+  "home": "Crimson and warped forests of the Nether",
+  "breath": "Fungal breath poisons foes and roots them to the ground.",
+  "moves": [
+   "Spore Shroud",
+   "Burrowing Roots"
+  ],
+  "hatch": "Place the egg on nylium, a wart block or shroomlight."
+ },
+ {
+  "id": "petal",
+  "name": "Petal",
+  "tier": "uncommon",
+  "dark": "#a85c7c",
+  "glow": "#ffb0cc",
+  "colors": [
+   {
+    "id": "sakura",
+    "name": "Sakura"
+   },
+   {
+    "id": "peony",
+    "name": "Peony"
+   },
+   {
+    "id": "wisteria",
+    "name": "Wisteria"
+   },
+   {
+    "id": "camellia",
+    "name": "Camellia"
+   }
+  ],
+  "about": "Branch antlers in bloom and a petal crest.",
+  "home": "Cherry groves",
+  "breath": "Razor petals that cut and scatter.",
+  "moves": [
+   "Petal Ward",
+   "Blossom Gale"
+  ],
+  "hatch": "Place it on cherry leaves."
+ },
+ {
+  "id": "tundra",
+  "name": "Tundra",
+  "tier": "common",
+  "dark": "#8096a2",
+  "glow": "#e6f6ff",
+  "colors": [
+   {
+    "id": "caribou",
+    "name": "Caribou"
+   },
+   {
+    "id": "permafrost",
+    "name": "Permafrost"
+   },
+   {
+    "id": "muskox",
+    "name": "Muskox"
+   },
+   {
+    "id": "lichen",
+    "name": "Lichen"
+   }
+  ],
+  "about": "Ram horns, frosted beard and a shaggy white mane.",
+  "home": "Snowy taiga",
+  "breath": "A blizzard that buries mobs in snow.",
+  "moves": [
+   "Thick Fur",
+   "Whiteout"
+  ],
+  "hatch": "Place it on snow, away from light."
+ },
+ {
+  "id": "creaking",
+  "name": "Creaking",
+  "tier": "rare",
+  "dark": "#5c5954",
+  "glow": "#ff8a1a",
+  "colors": [
+   {
+    "id": "heartwood",
+    "name": "Heartwood"
+   },
+   {
+    "id": "resin",
+    "name": "Resin"
+   },
+   {
+    "id": "driftwood",
+    "name": "Driftwood"
+   },
+   {
+    "id": "blackthorn",
+    "name": "Blackthorn"
+   }
+  ],
+  "about": "Bare branch antlers, bark spine, orange resin eyes.",
+  "home": "Dark forests at night",
+  "breath": "Splinters and choking spores.",
+  "moves": [
+   "Unseen",
+   "Heartwood"
+  ],
+  "hatch": "Place it at night in a dark forest, or on dark oak."
+ },
+ {
+  "id": "lunar",
+  "name": "Lunar",
+  "tier": "epic",
+  "dark": "#6a80aa",
+  "glow": "#e0ecff",
+  "colors": [
+   {
+    "id": "crescent",
+    "name": "Crescent"
+   },
+   {
+    "id": "harvestmoon",
+    "name": "Harvest Moon"
+   },
+   {
+    "id": "bluemoon",
+    "name": "Blue Moon"
+   },
+   {
+    "id": "newmoon",
+    "name": "New Moon"
+   }
+  ],
+  "about": "Horns that curl into a crescent around a small moon.",
+  "home": "The open Overworld under a full moon",
+  "breath": "Pale moonbeam that lifts mobs.",
+  "moves": [
+   "Moonrise",
+   "Low Tide"
+  ],
+  "hatch": "Place it under the open night sky."
+ },
+ {
+  "id": "dripstone",
+  "name": "Dripstone",
+  "tier": "uncommon",
+  "dark": "#6a5040",
+  "glow": "#c8a888",
+  "colors": [
+   {
+    "id": "stalagmite",
+    "name": "Stalagmite"
+   },
+   {
+    "id": "limestone",
+    "name": "Limestone"
+   },
+   {
+    "id": "flint",
+    "name": "Flint"
+   },
+   {
+    "id": "ochre",
+    "name": "Ochre"
+   }
+  ],
+  "about": "Stalagmite horns and double spikes down its back.",
+  "home": "Dripstone caves",
+  "breath": "A volley of stone spikes.",
+  "moves": [
+   "Stoneskin",
+   "Cave-in"
+  ],
+  "hatch": "Place it under pointed dripstone or water."
+ },
+ {
+  "id": "arcane",
+  "name": "Arcane",
+  "tier": "epic",
+  "dark": "#5c58aa",
+  "glow": "#ffd45a",
+  "colors": [
+   {
+    "id": "rune",
+    "name": "Rune"
+   },
+   {
+    "id": "grimoire",
+    "name": "Grimoire"
+   },
+   {
+    "id": "sigil",
+    "name": "Sigil"
+   },
+   {
+    "id": "ether",
+    "name": "Ether"
+   }
+  ],
+  "about": "Gold curled horns, rune spines, torn spell pages.",
+  "home": "Deep in strongholds",
+  "breath": "Rune bolts that home in.",
+  "moves": [
+   "Spellshield",
+   "Echo Spell"
+  ],
+  "hatch": "Place it near bookshelves."
+ },
+ {
+  "id": "angler",
+  "name": "Angler",
+  "tier": "epic",
+  "dark": "#030708",
+  "glow": "#8affd8",
+  "colors": [
+   {
+    "id": "lure",
+    "name": "Lure"
+   },
+   {
+    "id": "hadal",
+    "name": "Hadal"
+   },
+   {
+    "id": "gulper",
+    "name": "Gulper"
+   },
+   {
+    "id": "lanternfin",
+    "name": "Lanternfin"
+   }
+  ],
+  "about": "A glowing lure on a rod, needle teeth, ragged fins.",
+  "home": "Deep dark ocean",
+  "breath": "Black water that blinds.",
+  "moves": [
+   "Lure",
+   "Snap"
+  ],
+  "hatch": "Place it in deep, dark water."
+ },
+ {
+  "id": "wither",
+  "name": "Wither",
+  "tier": "legendary",
+  "dark": "#121214",
+  "glow": "#a8c4dc",
+  "colors": [
+   {
+    "id": "husk",
+    "name": "Husk"
+   },
+   {
+    "id": "soulrot",
+    "name": "Soul Rot"
+   },
+   {
+    "id": "decay",
+    "name": "Decay"
+   },
+   {
+    "id": "bleached",
+    "name": "Bleached"
+   }
+  ],
+  "about": "Charcoal hide, bare ribs and a skull on each shoulder.",
+  "home": "Nether fortresses",
+  "breath": "Wither skulls that rot health.",
+  "moves": [
+   "Undying",
+   "Three Heads"
+  ],
+  "hatch": "Place it on soul sand near wither roses."
+ },
+ {
+  "id": "shulker",
+  "name": "Shulker",
+  "tier": "epic",
+  "dark": "#745684",
+  "glow": "#ece8a8",
+  "colors": [
+   {
+    "id": "endshell",
+    "name": "Endshell"
+   },
+   {
+    "id": "inkshell",
+    "name": "Inkshell"
+   },
+   {
+    "id": "limeshell",
+    "name": "Limeshell"
+   },
+   {
+    "id": "roseshell",
+    "name": "Roseshell"
+   }
+  ],
+  "about": "Shell plates that overlap from head to tail.",
+  "home": "End cities",
+  "breath": "Homing bullets that make mobs float.",
+  "moves": [
+   "Shell Up",
+   "Levitate"
+  ],
+  "hatch": "Place it on purpur."
+ },
+ {
+  "id": "mist",
+  "name": "Mist",
+  "tier": "common",
+  "dark": "#7e9096",
+  "glow": "#d6fff6",
+  "colors": [
+   {
+    "id": "haze",
+    "name": "Haze"
+   },
+   {
+    "id": "brume",
+    "name": "Brume"
+   },
+   {
+    "id": "murk",
+    "name": "Murk"
+   },
+   {
+    "id": "vapor",
+    "name": "Vapor"
+   }
+  ],
+  "about": "Fading horns and a crest that thins into fog.",
+  "home": "Rivers and foggy marshes",
+  "breath": "Cold fog that hides you and blinds mobs.",
+  "moves": [
+   "Fade",
+   "Fogbank"
+  ],
+  "hatch": "Place it over water at dawn."
+ },
+ {
+  "id": "primal",
+  "name": "Primal",
+  "tier": "uncommon",
+  "dark": "#3c5228",
+  "glow": "#d8a050",
+  "colors": [
+   {
+    "id": "feral",
+    "name": "Feral"
+   },
+   {
+    "id": "tusker",
+    "name": "Tusker"
+   },
+   {
+    "id": "saber",
+    "name": "Saber"
+   },
+   {
+    "id": "ravine",
+    "name": "Ravine"
+   }
+  ],
+  "about": "Thick horns, tusks and a rough feather mane.",
+  "home": "Jungles",
+  "breath": "A roar that knocks mobs back.",
+  "moves": [
+   "Pack Roar",
+   "Maul"
+  ],
+  "hatch": "Place it on jungle leaves."
+ },
+ {
+  "id": "nightmare",
+  "name": "Nightmare",
+  "tier": "rare",
+  "dark": "#2a1a34",
+  "glow": "#ff4a5a",
+  "colors": [
+   {
+    "id": "terror",
+    "name": "Terror"
+   },
+   {
+    "id": "insomnia",
+    "name": "Insomnia"
+   },
+   {
+    "id": "fright",
+    "name": "Fright"
+   },
+   {
+    "id": "hysteria",
+    "name": "Hysteria"
+   }
+  ],
+  "about": "Tall back spines and six red eyes.",
+  "home": "Dark forests at night",
+  "breath": "Dark flame that makes mobs flee.",
+  "moves": [
+   "Night Terror",
+   "Sleepless"
+  ],
+  "hatch": "Place it in the dark, next to a bed."
+ },
+ {
+  "id": "hex",
+  "name": "Hex",
+  "tier": "uncommon",
+  "dark": "#342a40",
+  "glow": "#a0f04a",
+  "colors": [
+   {
+    "id": "jinx",
+    "name": "Jinx"
+   },
+   {
+    "id": "coven",
+    "name": "Coven"
+   },
+   {
+    "id": "bane",
+    "name": "Bane"
+   },
+   {
+    "id": "scourge",
+    "name": "Scourge"
+   }
+  ],
+  "about": "Crooked horns and a spine of green candles.",
+  "home": "Swamps with witch huts",
+  "breath": "A curse that spreads mob to mob.",
+  "moves": [
+   "Jinx",
+   "Hexed Ground"
+  ],
+  "hatch": "Place it beside a cauldron."
+ },
+ {
+  "id": "mirage",
+  "name": "Mirage",
+  "tier": "uncommon",
+  "dark": "#ae9070",
+  "glow": "#8af0e4",
+  "colors": [
+   {
+    "id": "oasis",
+    "name": "Oasis"
+   },
+   {
+    "id": "shimmer",
+    "name": "Shimmer"
+   },
+   {
+    "id": "heatwave",
+    "name": "Heatwave"
+   },
+   {
+    "id": "illusion",
+    "name": "Illusion"
+   }
+  ],
+  "about": "Pale sand hide with shimmering blue-green wings.",
+  "home": "Deserts",
+  "breath": "A heat wave that sets mobs swinging at nothing.",
+  "moves": [
+   "Double",
+   "Shimmer"
+  ],
+  "hatch": "Place it on hot sand at noon."
+ },
+ {
+  "id": "twilight",
+  "name": "Twilight",
+  "tier": "uncommon",
+  "dark": "#463c76",
+  "glow": "#ffb870",
+  "colors": [
+   {
+    "id": "evenfall",
+    "name": "Evenfall"
+   },
+   {
+    "id": "alpenglow",
+    "name": "Alpenglow"
+   },
+   {
+    "id": "bluehour",
+    "name": "Blue Hour"
+   },
+   {
+    "id": "vesper",
+    "name": "Vesper"
+   }
+  ],
+  "about": "Dusk purple with sunset fins and first stars.",
+  "home": "Meadows at sunset",
+  "breath": "Fading light that slows everything.",
+  "moves": [
+   "Last Light",
+   "Nightcall"
+  ],
+  "hatch": "Place it outside at sunset."
+ },
+ {
+  "id": "eclipse",
+  "name": "Eclipse",
+  "tier": "legendary",
+  "dark": "#120e0c",
+  "glow": "#ff9a2a",
+  "colors": [
+   {
+    "id": "totality",
+    "name": "Totality"
+   },
+   {
+    "id": "annular",
+    "name": "Annular"
+   },
+   {
+    "id": "bloodmoon",
+    "name": "Blood Moon"
+   },
+   {
+    "id": "umbra",
+    "name": "Umbra"
+   }
+  ],
+  "about": "Black with a burning ring over its back.",
+  "home": "Badlands",
+  "breath": "Black fire with a bright edge.",
+  "moves": [
+   "Totality",
+   "Corona"
+  ],
+  "hatch": "Place it under open sky at noon."
+ },
+ {
+  "id": "frostfire",
+  "name": "Frostfire",
+  "tier": "rare",
+  "dark": "#cceaf4",
+  "glow": "#4ad8ff",
+  "colors": [
+   {
+    "id": "coldflame",
+    "name": "Coldflame"
+   },
+   {
+    "id": "wintercoal",
+    "name": "Wintercoal"
+   },
+   {
+    "id": "icebrand",
+    "name": "Icebrand"
+   },
+   {
+    "id": "glowfrost",
+    "name": "Glowfrost"
+   }
+  ],
+  "about": "Ice horns with blue flame down the spine.",
+  "home": "Frozen peaks",
+  "breath": "Blue fire that burns, then freezes.",
+  "moves": [
+   "Cold Burn",
+   "Flashfreeze"
+  ],
+  "hatch": "Place it on blue ice beside a fire."
+ },
+ {
+  "id": "quake",
+  "name": "Quake",
+  "tier": "uncommon",
+  "dark": "#72583a",
+  "glow": "#e8a040",
+  "colors": [
+   {
+    "id": "boulder",
+    "name": "Boulder"
+   },
+   {
+    "id": "granite",
+    "name": "Granite"
+   },
+   {
+    "id": "andesite",
+    "name": "Andesite"
+   },
+   {
+    "id": "bedrock",
+    "name": "Bedrock"
+   }
+  ],
+  "about": "Huge boulder plates, blunt horns and a stone club.",
+  "home": "Stony peaks",
+  "breath": "A shockwave along the ground.",
+  "moves": [
+   "Tremor",
+   "Faultline"
+  ],
+  "hatch": "Place it on bare stone above height 110."
+ },
+ {
+  "id": "steam",
+  "name": "Steam",
+  "tier": "uncommon",
+  "dark": "#b48e78",
+  "glow": "#fff0e2",
+  "colors": [
+   {
+    "id": "geyser",
+    "name": "Geyser"
+   },
+   {
+    "id": "kettle",
+    "name": "Kettle"
+   },
+   {
+    "id": "boiler",
+    "name": "Boiler"
+   },
+   {
+    "id": "hotspring",
+    "name": "Hot Spring"
+   }
+  ],
+  "about": "Chimney horns and vents puffing white steam.",
+  "home": "Hot spring caves",
+  "breath": "Scalding steam that goes around shields.",
+  "moves": [
+   "Pressure",
+   "Geyser"
+  ],
+  "hatch": "Place it in water on a magma block."
+ },
+ {
+  "id": "silence",
+  "name": "Silence",
+  "tier": "legendary",
+  "dark": "#c4d0d2",
+  "glow": "#7ad8e0",
+  "colors": [
+   {
+    "id": "hushed",
+    "name": "Hushed"
+   },
+   {
+    "id": "velvet",
+    "name": "Velvet"
+   },
+   {
+    "id": "stillwater",
+    "name": "Stillwater"
+   },
+   {
+    "id": "nightfelt",
+    "name": "Nightfelt"
+   }
+  ],
+  "about": "Smooth, pale and masked, with folded ear fins.",
+  "home": "Deep dark",
+  "breath": "No sound at all. It stops mobs using abilities.",
+  "moves": [
+   "Hush",
+   "Mute"
+  ],
+  "hatch": "Place it on wool near sculk in the deep dark."
+ },
+ {
+  "id": "chrono",
+  "name": "Chrono",
+  "tier": "epic",
+  "dark": "#9a7e4e",
+  "glow": "#4ae8d0",
+  "colors": [
+   {
+    "id": "brass",
+    "name": "Brass"
+   },
+   {
+    "id": "clockwork",
+    "name": "Clockwork"
+   },
+   {
+    "id": "hourglass",
+    "name": "Hourglass"
+   },
+   {
+    "id": "pendulum",
+    "name": "Pendulum"
+   }
+  ],
+  "about": "Coiled brass horns and a clock ring on its back.",
+  "home": "Strongholds and trial chambers",
+  "breath": "Slows time for whatever it hits.",
+  "moves": [
+   "Rewind",
+   "Stall"
+  ],
+  "hatch": "Place it near a clock in an item frame."
+ },
+ {
+  "id": "brine",
+  "name": "Brine",
+  "tier": "rare",
+  "dark": "#2e5440",
+  "glow": "#dcf4e4",
+  "colors": [
+   {
+    "id": "saltmarsh",
+    "name": "Saltmarsh"
+   },
+   {
+    "id": "halite",
+    "name": "Halite"
+   },
+   {
+    "id": "kelp",
+    "name": "Kelp"
+   },
+   {
+    "id": "seafoam",
+    "name": "Seafoam"
+   }
+  ],
+  "about": "Sea green with white salt crystals on its back.",
+  "home": "Cold, deep oceans",
+  "breath": "Salt spray that dries mobs out.",
+  "moves": [
+   "Saltskin",
+   "Crust"
+  ],
+  "hatch": "Place it underwater on gravel."
+ },
+ {
+  "id": "sunken",
+  "name": "Sunken",
+  "tier": "epic",
+  "dark": "#1f2826",
+  "glow": "#88b0a0",
+  "colors": [
+   {
+    "id": "barnacle",
+    "name": "Barnacle"
+   },
+   {
+    "id": "shipwreck",
+    "name": "Shipwreck"
+   },
+   {
+    "id": "patina",
+    "name": "Patina"
+   },
+   {
+    "id": "bilge",
+    "name": "Bilge"
+   }
+  ],
+  "about": "Broken ship ribs, torn sails, barnacles, gold anchor tail.",
+  "home": "Shipwrecks",
+  "breath": "A cold flood that drags mobs down.",
+  "moves": [
+   "Drowned Crew",
+   "Anchor"
+  ],
+  "hatch": "Place it in a shipwreck, or underwater on planks beside a chest."
+ },
+ {
+  "id": "blood",
+  "name": "Blood",
+  "tier": "rare",
+  "dark": "#4c1014",
+  "glow": "#e01c2c",
+  "colors": [
+   {
+    "id": "sanguine",
+    "name": "Sanguine"
+   },
+   {
+    "id": "garnet",
+    "name": "Garnet"
+   },
+   {
+    "id": "scab",
+    "name": "Scab"
+   },
+   {
+    "id": "paleblood",
+    "name": "Paleblood"
+   }
+  ],
+  "about": "Deep red with fangs and blood-crystal spines.",
+  "home": "Crimson forests",
+  "breath": "Drains health and gives it to the dragon.",
+  "moves": [
+   "Lifesteal",
+   "Bloodrush"
+  ],
+  "hatch": "Place it on nether wart blocks."
+ },
+ {
+  "id": "ash",
+  "name": "Ash",
+  "tier": "rare",
+  "dark": "#2b2928",
+  "glow": "#9a9590",
+  "colors": [
+   {
+    "id": "pumice",
+    "name": "Pumice"
+   },
+   {
+    "id": "soot",
+    "name": "Soot"
+   },
+   {
+    "id": "clinker",
+    "name": "Clinker"
+   },
+   {
+    "id": "fallout",
+    "name": "Fallout"
+   }
+  ],
+  "about": "Burnt grey, with tattered fins and a few live embers.",
+  "home": "Basalt deltas",
+  "breath": "Choking ash cloud.",
+  "moves": [
+   "Smother",
+   "Rekindle"
+  ],
+  "hatch": "Place it on basalt."
+ },
+ {
+  "id": "wrath",
+  "name": "Wrath",
+  "tier": "rare",
+  "dark": "#3a1c1a",
+  "glow": "#ff3018",
+  "colors": [
+   {
+    "id": "fury",
+    "name": "Fury"
+   },
+   {
+    "id": "vengeance",
+    "name": "Vengeance"
+   },
+   {
+    "id": "rancor",
+    "name": "Rancor"
+   },
+   {
+    "id": "warpaint",
+    "name": "Warpaint"
+   }
+  ],
+  "about": "Bull horns, tusks and oversized black spines.",
+  "home": "Nether wastes",
+  "breath": "Red flame that grows the longer it burns.",
+  "moves": [
+   "Fury",
+   "Rampage"
+  ],
+  "hatch": "Place it on netherrack near lava."
+ },
+ {
+  "id": "plasma",
+  "name": "Plasma",
+  "tier": "rare",
+  "dark": "#7038a0",
+  "glow": "#ff6af0",
+  "colors": [
+   {
+    "id": "ion",
+    "name": "Ion"
+   },
+   {
+    "id": "arcflash",
+    "name": "Arcflash"
+   },
+   {
+    "id": "fusion",
+    "name": "Fusion"
+   },
+   {
+    "id": "tesla",
+    "name": "Tesla"
+   }
+  ],
+  "about": "Violet with bent, glowing pink bolt horns.",
+  "home": "Nether fortresses",
+  "breath": "A beam that jumps between mobs.",
+  "moves": [
+   "Overload",
+   "Arc Field"
+  ],
+  "hatch": "Place it beside a spawner, or a lightning rod in the Nether."
+ },
+ {
+  "id": "astral",
+  "name": "Astral",
+  "tier": "epic",
+  "dark": "#264852",
+  "glow": "#ffe894",
+  "colors": [
+   {
+    "id": "zodiac",
+    "name": "Zodiac"
+   },
+   {
+    "id": "comet",
+    "name": "Comet"
+   },
+   {
+    "id": "stardust",
+    "name": "Stardust"
+   },
+   {
+    "id": "polaris",
+    "name": "Polaris"
+   }
+  ],
+  "about": "Deep teal, gold antlers, small stars along its back.",
+  "home": "Outer End islands",
+  "breath": "Starlight that marks and pierces.",
+  "moves": [
+   "Starpath",
+   "Constellation"
+  ],
+  "hatch": "Place it under the End sky."
+ },
+ {
+  "id": "nova",
+  "name": "Nova",
+  "tier": "epic",
+  "dark": "#7690c4",
+  "glow": "#d0e8ff",
+  "colors": [
+   {
+    "id": "bluegiant",
+    "name": "Blue Giant"
+   },
+   {
+    "id": "redgiant",
+    "name": "Red Giant"
+   },
+   {
+    "id": "magnetar",
+    "name": "Magnetar"
+   },
+   {
+    "id": "whitedwarf",
+    "name": "White Dwarf"
+   }
+  ],
+  "about": "White belly, blue back and a burst of bright horns.",
+  "home": "Highest End islands",
+  "breath": "A white flash that explodes late.",
+  "moves": [
+   "Flare",
+   "Supernova"
+  ],
+  "hatch": "Place it at the edge of the void."
+ },
+ {
+  "id": "gravity",
+  "name": "Gravity",
+  "tier": "epic",
+  "dark": "#343a4a",
+  "glow": "#a878ff",
+  "colors": [
+   {
+    "id": "singularity",
+    "name": "Singularity"
+   },
+   {
+    "id": "orbit",
+    "name": "Orbit"
+   },
+   {
+    "id": "regolith",
+    "name": "Regolith"
+   },
+   {
+    "id": "densecore",
+    "name": "Dense Core"
+   }
+  ],
+  "about": "Slate grey with rocks floating over its back.",
+  "home": "End highlands",
+  "breath": "Crushes mobs into the ground.",
+  "moves": [
+   "Feather",
+   "Pull"
+  ],
+  "hatch": "Place it on end stone, high up."
+ },
+ {
+  "id": "entropy",
+  "name": "Entropy",
+  "tier": "legendary",
+  "dark": "#484256",
+  "glow": "#e8dcff",
+  "colors": [
+   {
+    "id": "unravel",
+    "name": "Unravel"
+   },
+   {
+    "id": "chaos",
+    "name": "Chaos"
+   },
+   {
+    "id": "remnant",
+    "name": "Remnant"
+   },
+   {
+    "id": "fadeout",
+    "name": "Fadeout"
+   }
+  ],
+  "about": "Pieces of its horns, spine and tail are drifting away.",
+  "home": "End barrens",
+  "breath": "Wears armor down to nothing.",
+  "moves": [
+   "Unravel",
+   "Scatter"
+  ],
+  "hatch": "Place it at the edge of the End, or at the bottom of the world."
+ },
+ {
+  "id": "dream",
+  "name": "Dream",
+  "tier": "epic",
+  "dark": "#948cba",
+  "glow": "#ffc8ec",
+  "colors": [
+   {
+    "id": "lullaby",
+    "name": "Lullaby"
+   },
+   {
+    "id": "slumber",
+    "name": "Slumber"
+   },
+   {
+    "id": "reverie",
+    "name": "Reverie"
+   },
+   {
+    "id": "daydream",
+    "name": "Daydream"
+   }
+  ],
+  "about": "Soft lilac, curled horns and wispy feathers.",
+  "home": "Aether meadows",
+  "breath": "Drowsy mist that puts mobs to sleep.",
+  "moves": [
+   "Lullaby",
+   "Daydream"
+  ],
+  "hatch": "Place it beside a bed in the Aether, or very high up."
+ },
+ {
+  "id": "horizon",
+  "name": "Horizon",
+  "tier": "epic",
+  "dark": "#845070",
+  "glow": "#ffd08a",
+  "colors": [
+   {
+    "id": "sundown",
+    "name": "Sundown"
+   },
+   {
+    "id": "sunrise",
+    "name": "Sunrise"
+   },
+   {
+    "id": "skyline",
+    "name": "Skyline"
+   },
+   {
+    "id": "dusklight",
+    "name": "Dusklight"
+   }
+  ],
+  "about": "Plum back, peach belly and sunset wings.",
+  "home": "Aether cliffs",
+  "breath": "A wide, flat blade of light.",
+  "moves": [
+   "Skyline",
+   "Afterglow"
+  ],
+  "hatch": "Place it at a cliff edge very high up."
+ },
+ {
+  "id": "dread",
+  "name": "Dread",
+  "tier": "epic",
+  "dark": "#1a2c26",
+  "glow": "#b0d880",
+  "colors": [
+   {
+    "id": "haunt",
+    "name": "Haunt"
+   },
+   {
+    "id": "gallows",
+    "name": "Gallows"
+   },
+   {
+    "id": "shiver",
+    "name": "Shiver"
+   },
+   {
+    "id": "ghastly",
+    "name": "Ghastly"
+   }
+  ],
+  "about": "Hooked horns, a torn hood and ribs showing.",
+  "home": "Undergarden",
+  "breath": "Cold breath that stops mobs healing.",
+  "moves": [
+   "Presence",
+   "Doom"
+  ],
+  "hatch": "Place it in total darkness."
+ },
+ {
+  "id": "rift",
+  "name": "Rift",
+  "tier": "legendary",
+  "dark": "#201416",
+  "glow": "#ff4a96",
+  "colors": [
+   {
+    "id": "tear",
+    "name": "Tear"
+   },
+   {
+    "id": "fracture",
+    "name": "Fracture"
+   },
+   {
+    "id": "schism",
+    "name": "Schism"
+   },
+   {
+    "id": "breach",
+    "name": "Breach"
+   }
+  ],
+  "about": "Black, split by glowing pink tears in the air.",
+  "home": "Threshold",
+  "breath": "Tears that cut twice, once late.",
+  "moves": [
+   "Step Through",
+   "Tear"
+  ],
+  "hatch": "Place it beside a portal, or in Threshold."
+ },
+ {
+  "id": "paradox",
+  "name": "Paradox",
+  "tier": "legendary",
+  "dark": "#54646e",
+  "glow": "#ff9a4a",
+  "colors": [
+   {
+    "id": "mismatch",
+    "name": "Mismatch"
+   },
+   {
+    "id": "inverse",
+    "name": "Inverse"
+   },
+   {
+    "id": "enigma",
+    "name": "Enigma"
+   },
+   {
+    "id": "riddle",
+    "name": "Riddle"
+   }
+  ],
+  "about": "Nothing matches: one horn is bone, one is crystal.",
+  "home": "Threshold",
+  "breath": "Swaps burning and freezing at random.",
+  "moves": [
+   "Switch",
+   "Undo"
+  ],
+  "hatch": "Place it where two biomes meet."
+ },
+ {
+  "id": "rust",
+  "name": "Rust",
+  "tier": "rare",
+  "dark": "#683820",
+  "glow": "#d87a3a",
+  "colors": [
+   {
+    "id": "oxide",
+    "name": "Oxide"
+   },
+   {
+    "id": "scrap",
+    "name": "Scrap"
+   },
+   {
+    "id": "corroded",
+    "name": "Corroded"
+   },
+   {
+    "id": "ironblood",
+    "name": "Ironblood"
+   }
+  ],
+  "about": "Orange hide under worn metal plates.",
+  "home": "Dragon Wasteland",
+  "breath": "Rust that eats armor and weapons.",
+  "moves": [
+   "Ironclad",
+   "Corrode"
+  ],
+  "hatch": "Place it on old, weathered copper."
+ },
+ {
+  "id": "ruin",
+  "name": "Ruin",
+  "tier": "rare",
+  "dark": "#52564a",
+  "glow": "#8aa050",
+  "colors": [
+   {
+    "id": "rubble",
+    "name": "Rubble"
+   },
+   {
+    "id": "relic",
+    "name": "Relic"
+   },
+   {
+    "id": "overgrown",
+    "name": "Overgrown"
+   },
+   {
+    "id": "monolith",
+    "name": "Monolith"
+   }
+  ],
+  "about": "Mossy stone blocks and a broken crown.",
+  "home": "Wasteland ruins",
+  "breath": "Rubble and dust.",
+  "moves": [
+   "Bulwark",
+   "Collapse"
+  ],
+  "hatch": "Place it on mossy bricks."
+ },
+ {
+  "id": "drought",
+  "name": "Drought",
+  "tier": "rare",
+  "dark": "#7c5a3c",
+  "glow": "#d06a3a",
+  "colors": [
+   {
+    "id": "badwater",
+    "name": "Badwater"
+   },
+   {
+    "id": "cracked",
+    "name": "Cracked"
+   },
+   {
+    "id": "saltflat",
+    "name": "Salt Flat"
+   },
+   {
+    "id": "parched",
+    "name": "Parched"
+   }
+  ],
+  "about": "Cracked clay plates, wide horns, a rattle tail.",
+  "home": "Dry Wasteland flats",
+  "breath": "Dry heat that drains hunger.",
+  "moves": [
+   "Parch",
+   "Dust Devil"
+  ],
+  "hatch": "Place it on dry mud in the sun."
+ },
+ {
+  "id": "genesis",
+  "name": "Genesis",
+  "tier": "mythic",
+  "dark": "#f4ecd8",
+  "glow": "#ffe08a",
+  "colors": [
+   {
+    "id": "firstlight",
+    "name": "First Light"
+   },
+   {
+    "id": "origin",
+    "name": "Origin"
+   },
+   {
+    "id": "eden",
+    "name": "Eden"
+   },
+   {
+    "id": "primordial",
+    "name": "Primordial"
+   }
+  ],
+  "about": "Ivory and gold, a halo and a gem for each of the four elements.",
+  "home": "A floating island, one in the whole world",
+  "breath": "Fire, ice, lightning and void in one beam.",
+  "moves": [
+   "First Light",
+   "Creation"
+  ],
+  "hatch": "Place it beside the cradle in a super rare nest, or use an incubator."
+ },
+ {
+  "id": "oblivion",
+  "name": "Oblivion",
+  "tier": "mythic",
+  "dark": "#050507",
+  "glow": "#d8d8e8",
+  "colors": [
+   {
+    "id": "erased",
+    "name": "Erased"
+   },
+   {
+    "id": "forgotten",
+    "name": "Forgotten"
+   },
+   {
+    "id": "unseen",
+    "name": "Unseen"
+   },
+   {
+    "id": "endless",
+    "name": "Endless"
+   }
+  ],
+  "about": "So black that only its eyes and a pale broken ring show.",
+  "home": "A black crater in the outer End",
+  "breath": "It erases: effects end, and healing stops.",
+  "moves": [
+   "Forget",
+   "Erase"
+  ],
+  "hatch": "Place it beside the cradle in a super rare nest, or use an incubator."
+ },
+ {
+  "id": "worldroot",
+  "name": "Worldroot",
+  "tier": "mythic",
+  "dark": "#4a3a22",
+  "glow": "#9ae86a",
+  "colors": [
+   {
+    "id": "heartroot",
+    "name": "Heartroot"
+   },
+   {
+    "id": "silverbark",
+    "name": "Silverbark"
+   },
+   {
+    "id": "redwood",
+    "name": "Redwood"
+   },
+   {
+    "id": "moonleaf",
+    "name": "Moonleaf"
+   }
+  ],
+  "about": "A living tree grows out of its back and its antlers are in leaf.",
+  "home": "The hollow of a giant tree in an old forest",
+  "breath": "Green light that heals its rider and roots enemies.",
+  "moves": [
+   "Rooted",
+   "Grove"
+  ],
+  "hatch": "Place it beside the cradle in a super rare nest, or use an incubator."
+ },
+ {
+  "id": "collapse",
+  "name": "Collapse",
+  "tier": "mythic",
+  "dark": "#0a0608",
+  "glow": "#ffa050",
+  "colors": [
+   {
+    "id": "accretion",
+    "name": "Accretion"
+   },
+   {
+    "id": "quasar",
+    "name": "Quasar"
+   },
+   {
+    "id": "darkstar",
+    "name": "Dark Star"
+   },
+   {
+    "id": "gammaray",
+    "name": "Gamma Ray"
+   }
+  ],
+  "about": "A black hole with burning rings turns over its back.",
+  "home": "Broken islands around a dead star in the outer End",
+  "breath": "A beam that bends toward its targets.",
+  "moves": [
+   "Event Horizon",
+   "Implode"
+  ],
+  "hatch": "Place it beside the cradle in a super rare nest, or use an incubator."
+ },
+ {
+  "id": "rebirth",
+  "name": "Rebirth",
+  "tier": "mythic",
+  "dark": "#d8401a",
+  "glow": "#ffb02a",
+  "colors": [
+   {
+    "id": "phoenix",
+    "name": "Phoenix"
+   },
+   {
+    "id": "azureflame",
+    "name": "Azureflame"
+   },
+   {
+    "id": "ashborn",
+    "name": "Ashborn"
+   },
+   {
+    "id": "dawnfire",
+    "name": "Dawnfire"
+   }
+  ],
+  "about": "Fire feathers, a flame crest and two long burning tail plumes.",
+  "home": "A burning nest under the Nether's ceiling",
+  "breath": "Golden fire that hurts enemies and heals its rider.",
+  "moves": [
+   "Phoenix Heart",
+   "Sunrise"
+  ],
+  "hatch": "Place it beside the cradle in a super rare nest, or use an incubator."
+ },
+ {
+  "id": "sovereign",
+  "name": "Sovereign",
+  "tier": "mythic",
+  "dark": "#4a1e7a",
+  "glow": "#ffd24a",
+  "colors": [
+   {
+    "id": "regal",
+    "name": "Regal"
+   },
+   {
+    "id": "imperial",
+    "name": "Imperial"
+   },
+   {
+    "id": "monarch",
+    "name": "Monarch"
+   },
+   {
+    "id": "usurper",
+    "name": "Usurper"
+   }
+  ],
+  "about": "Royal purple, a real crown, gold armor and a cape.",
+  "home": "A throne room inside a mountain",
+  "breath": "Royal flame. Lesser dragons take double damage.",
+  "moves": [
+   "Kneel",
+   "Royal Guard"
+  ],
+  "hatch": "Place it beside the cradle in a super rare nest, or use an incubator."
+ },
+ {
+  "id": "spectrum",
+  "name": "Spectrum",
+  "tier": "mythic",
+  "dark": "#8ae0ff",
+  "glow": "#ff8ad8",
+  "colors": [
+   {
+    "id": "prismatic",
+    "name": "Prismatic"
+   },
+   {
+    "id": "opal",
+    "name": "Opal"
+   },
+   {
+    "id": "pastel",
+    "name": "Pastel"
+   },
+   {
+    "id": "oilslick",
+    "name": "Oilslick"
+   }
+  ],
+  "about": "White body, rainbow wings and a spine of six colored crystals.",
+  "home": "A crystal pool in open country where a rainbow lands",
+  "breath": "It changes element all the time.",
+  "moves": [
+   "Refract",
+   "Full Color"
+  ],
+  "hatch": "Place it beside the cradle in a super rare nest, or use an incubator."
+ },
+ {
+  "id": "fate",
+  "name": "Fate",
+  "tier": "mythic",
+  "dark": "#e8e2d4",
+  "glow": "#e02a3a",
+  "colors": [
+   {
+    "id": "redthread",
+    "name": "Red Thread"
+   },
+   {
+    "id": "fortune",
+    "name": "Fortune"
+   },
+   {
+    "id": "doom",
+    "name": "Doom"
+   },
+   {
+    "id": "karma",
+    "name": "Karma"
+   }
+  ],
+  "about": "Bone white, three masks and red threads wound around its body.",
+  "home": "A round room of red threads deep underground, one in the whole world",
+  "breath": "Red threads tie mobs together. Hurt one, hurt all.",
+  "moves": [
+   "Foresee",
+   "Cut the Thread"
+  ],
+  "hatch": "Place it beside the cradle in a super rare nest, or use an incubator."
+ },
+ {
+  "id": "celestial",
+  "name": "Celestial",
+  "tier": "mythic",
+  "dark": "#1a2a6a",
+  "glow": "#ffd86a",
+  "colors": [
+   {
+    "id": "orrery",
+    "name": "Orrery"
+   },
+   {
+    "id": "solstice",
+    "name": "Solstice"
+   },
+   {
+    "id": "equinox",
+    "name": "Equinox"
+   },
+   {
+    "id": "nocturne",
+    "name": "Nocturne"
+   }
+  ],
+  "about": "Night blue and gold, with its own sun and moon in orbit.",
+  "home": "A stone ring on the highest peaks",
+  "breath": "Sunfire by day, moonlight by night.",
+  "moves": [
+   "Orbit",
+   "Alignment"
+  ],
+  "hatch": "Place it beside the cradle in a super rare nest, or use an incubator."
+ },
+ {
+  "id": "null",
+  "name": "Null",
+  "tier": "mythic",
+  "dark": "#181818",
+  "glow": "#ff30ff",
+  "colors": [
+   {
+    "id": "missing",
+    "name": "Missing"
+   },
+   {
+    "id": "glitch",
+    "name": "Glitch"
+   },
+   {
+    "id": "segfault",
+    "name": "Segfault"
+   },
+   {
+    "id": "nullpointer",
+    "name": "Null Pointer"
+   }
+  ],
+  "about": "A dragon the game failed to load. Pieces of it are missing.",
+  "home": "A broken room in the Unloaded, in Threshold",
+  "breath": "An error. It can do almost any effect.",
+  "moves": [
+   "Noclip",
+   "Crash"
+  ],
+  "hatch": "Place it beside the cradle in a super rare nest, or use an incubator."
  }
 ]

@@ -29,6 +29,8 @@ function ScrollTop() {
 }
 
 export default function App() {
+    // Sofy Dragons is a game screen of its own, with its own way around and back.
+    const own = useLocation().pathname.startsWith("/sofy-dragons");
     return (
         <WatchRoom>
             <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById("main").focus(); }}>
@@ -36,7 +38,7 @@ export default function App() {
             </a>
             <PageMeta />
             <ScrollTop />
-            <Nav />
+            {!own && <Nav />}
             <main id="main" tabIndex={-1}>
                 <Suspense fallback={<div className="page-loading" />}>
                     <Routes>
@@ -58,7 +60,7 @@ export default function App() {
                     </Routes>
                 </Suspense>
             </main>
-            <Footer />
+            {!own && <Footer />}
         </WatchRoom>
     );
 }
