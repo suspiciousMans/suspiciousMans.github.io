@@ -1,0 +1,68 @@
+/* Sofy Dragons: the page takes its colors from the dragon on show. */
+
+.sofy { background: var(--bg); color: var(--fg-dim); transition: background 0.5s; }
+
+.sofy-hero {
+    position: relative;
+    height: calc(100svh - 92px);
+    min-height: 560px;
+    padding: 0 !important;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 55%, var(--bg-deeper), var(--bg) 62%);
+}
+
+.sofy-hero canvas { position: absolute; inset: var(--top) 0 0; width: 100%; height: calc(100% - var(--top)); cursor: grab; touch-action: pan-y; }
+.sofy-hero canvas:active { cursor: grabbing; }
+
+.sofy-brand { position: absolute; top: calc(var(--top) + 24px); left: var(--gutter); z-index: 1; font: 500 18px/1.3 var(--font-body); color: var(--fg); }
+
+/* the name stands behind the dragon */
+.sofy-name { position: absolute; inset: calc(var(--top) + 6vh) 0 auto; text-align: center; font-size: clamp(5rem, min(23vw, 40svh), 23rem); line-height: 0.8; pointer-events: none; opacity: 0.9; }
+.sofy-hero canvas { z-index: 1; }
+
+.sofy-info { position: absolute; z-index: 2; left: var(--gutter); bottom: 28px; display: grid; gap: 8px; max-width: 34ch; font-size: 15px; line-height: 1.5; pointer-events: none; }
+.sofy-info p:first-child { color: var(--fg); font-weight: 500; font-size: 17px; }
+
+.sofy-controls { position: absolute; z-index: 2; right: var(--gutter); bottom: 28px; display: grid; gap: 10px; justify-items: end; }
+.sofy-controls > div { display: flex; border: 1px solid var(--line-strong); background: var(--bg); }
+.sofy-controls button { min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--fg); font-size: 15px; font-weight: 500; cursor: pointer; }
+.sofy-controls button + button { border-left: 1px solid var(--line-strong); }
+.sofy-controls button:hover, .sofy-controls [aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+
+.sofy-step { position: absolute; z-index: 2; top: 46%; width: 56px; height: 56px; border: 0; background: none; cursor: pointer; }
+.sofy-step::before { content: ""; position: absolute; inset: 14px 18px; background: var(--fg); clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+.sofy-next::before { transform: scaleX(-1); }
+.sofy-prev { left: calc(var(--gutter) - 18px); }
+.sofy-next { right: calc(var(--gutter) - 18px); }
+.sofy-step:hover::before { inset: 9px 14px; }
+
+.sofy-kinds { display: flex; overflow-x: auto; border-block: 1px solid var(--line-strong); scrollbar-width: thin; scrollbar-color: var(--fg) var(--bg); }
+.sofy-kinds button { flex: 1 0 auto; display: grid; gap: 8px; justify-items: center; min-width: 88px; padding: 14px 12px; border: 0; border-right: 1px solid var(--line); background: none; color: var(--fg); font-size: 14px; font-weight: 500; cursor: pointer; }
+.sofy-kinds i { width: 30px; height: 38px; border-radius: 50% 50% 48% 48% / 62% 62% 38% 38%; background: conic-gradient(var(--b) 25%, var(--a) 0 50%, var(--b) 0 75%, var(--a) 0) 0 0 / 8px 8px; border: 2px solid var(--b); }
+.sofy-kinds button:hover, .sofy-kinds [aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.sofy-kinds :focus-visible { outline-offset: -5px; }
+
+.sofy-lead { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px clamp(24px, 5vw, 80px); padding-top: var(--section) !important; }
+.sofy-lead > div { display: grid; gap: 24px; align-content: end; }
+
+.sofy-do { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 40px clamp(24px, 4vw, 64px); margin-top: 48px; }
+.sofy-do dt { font: 800 2rem/1 var(--font-display); text-transform: uppercase; color: var(--head); }
+.sofy-do dd { margin-top: 10px; max-width: 44ch; }
+
+.steps { counter-reset: s; border-top: 1px solid var(--line-strong); }
+.steps li { counter-increment: s; position: relative; padding: 18px 0 18px 56px; border-bottom: 1px solid var(--line); }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 14px; font: 800 2.2rem/1 var(--font-display); color: var(--fg); }
+
+.sofy-fail { position: absolute; inset: 40% 24px auto; text-align: center; color: var(--fg); }
+
+@media (max-width: 900px) {
+    .sofy-hero { display: grid; height: auto; min-height: 0; }
+    .sofy-hero canvas { position: relative; inset: auto; height: 58svh; margin-top: var(--top); }
+    .sofy-name { inset: calc(var(--top) + 52px) 0 auto; }
+    .sofy-step { top: calc(var(--top) + 30svh); }
+    .sofy-info, .sofy-controls { position: relative; inset: auto; margin: 0 var(--gutter) 20px; max-width: none; justify-items: stretch; }
+    .sofy-controls { order: 1; }
+    .sofy-info { order: 2; }
+    .sofy-controls button { flex: 1; padding: 0 6px; }
+    .sofy-lead { grid-template-columns: minmax(0, 1fr); }
+}

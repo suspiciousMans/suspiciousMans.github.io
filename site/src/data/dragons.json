@@ -1,0 +1,677 @@
+[
+ {
+  "id": "void",
+  "name": "Void",
+  "dark": "#14081f",
+  "glow": "#9b4dff",
+  "colors": [
+   {
+    "id": "obsidian",
+    "name": "Obsidian"
+   },
+   {
+    "id": "ender",
+    "name": "Ender"
+   },
+   {
+    "id": "chorus",
+    "name": "Chorus"
+   },
+   {
+    "id": "starless",
+    "name": "Starless"
+   }
+  ],
+  "about": "A dark, star-flecked beast that seems to swallow light. It lifts its prey into the air.",
+  "home": "The End, among the outer islands. A rare few roost on Overworld mountains.",
+  "breath": "Void breath tears at the target and leaves it floating, helpless."
+ },
+ {
+  "id": "venom",
+  "name": "Venom",
+  "dark": "#1d3313",
+  "glow": "#9be02a",
+  "colors": [
+   {
+    "id": "jade",
+    "name": "Jade"
+   },
+   {
+    "id": "toxic",
+    "name": "Toxic"
+   },
+   {
+    "id": "bog",
+    "name": "Bog"
+   },
+   {
+    "id": "viper",
+    "name": "Viper"
+   }
+  ],
+  "about": "A lean, green hunter with dripping fangs.",
+  "home": "Swamps and jungles of the Overworld.",
+  "breath": "Venom breath poisons everything it touches."
+ },
+ {
+  "id": "tide",
+  "name": "Tide",
+  "dark": "#0b2440",
+  "glow": "#3fd0d4",
+  "colors": [
+   {
+    "id": "abyss",
+    "name": "Abyss"
+   },
+   {
+    "id": "coral",
+    "name": "Coral"
+   },
+   {
+    "id": "reef",
+    "name": "Reef"
+   },
+   {
+    "id": "pearl",
+    "name": "Pearl"
+   }
+  ],
+  "about": "A sleek sea dragon that swims as well as it flies.",
+  "home": "Beaches, shores and mangrove swamps.",
+  "breath": "Tide breath is a crushing jet of water that slows and pushes foes away."
+ },
+ {
+  "id": "crystal",
+  "name": "Crystal",
+  "dark": "#e9e0f5",
+  "glow": "#c77dff",
+  "colors": [
+   {
+    "id": "quartz",
+    "name": "Quartz"
+   },
+   {
+    "id": "rose",
+    "name": "Rose"
+   },
+   {
+    "id": "citrine",
+    "name": "Citrine"
+   },
+   {
+    "id": "prism",
+    "name": "Prism"
+   }
+  ],
+  "about": "Its scales grow like geodes and glitter in torchlight.",
+  "home": "Caves and high frozen peaks.",
+  "breath": "Crystal breath fires shards that make foes glow and pierce armor."
+ },
+ {
+  "id": "sand",
+  "name": "Sand",
+  "dark": "#d9b56c",
+  "glow": "#8a5a2b",
+  "colors": [
+   {
+    "id": "dune",
+    "name": "Dune"
+   },
+   {
+    "id": "mesa",
+    "name": "Mesa"
+   },
+   {
+    "id": "scarab",
+    "name": "Scarab"
+   },
+   {
+    "id": "ivory",
+    "name": "Ivory"
+   }
+  ],
+  "about": "A dune-colored dragon that hides by burying itself.",
+  "home": "Deserts and badlands.",
+  "breath": "Sand breath is a blinding sandstorm."
+ },
+ {
+  "id": "magma",
+  "name": "Magma",
+  "dark": "#2b1d1a",
+  "glow": "#ff6a00",
+  "colors": [
+   {
+    "id": "basalt",
+    "name": "Basalt"
+   },
+   {
+    "id": "molten",
+    "name": "Molten"
+   },
+   {
+    "id": "cinder",
+    "name": "Cinder"
+   },
+   {
+    "id": "ashen",
+    "name": "Ashen"
+   }
+  ],
+  "about": "A cracked, glowing dragon with molten blood.",
+  "home": "The Nether, with a rarer few in the Overworld badlands and savanna.",
+  "breath": "Magma breath sets everything ablaze."
+ },
+ {
+  "id": "verdant",
+  "name": "Verdant",
+  "dark": "#2f5a1e",
+  "glow": "#c5e86c",
+  "colors": [
+   {
+    "id": "moss",
+    "name": "Moss"
+   },
+   {
+    "id": "bloom",
+    "name": "Bloom"
+   },
+   {
+    "id": "autumn",
+    "name": "Autumn"
+   },
+   {
+    "id": "thorn",
+    "name": "Thorn"
+   }
+  ],
+  "about": "A leafy, gentle-looking dragon covered in moss.",
+  "home": "Forests, meadows and jungles.",
+  "breath": "Verdant breath roots foes in place with thorny vines."
+ },
+ {
+  "id": "shadow",
+  "name": "Shadow",
+  "dark": "#0a0710",
+  "glow": "#5a3a7a",
+  "colors": [
+   {
+    "id": "umbral",
+    "name": "Umbral"
+   },
+   {
+    "id": "dusk",
+    "name": "Dusk"
+   },
+   {
+    "id": "nightshade",
+    "name": "Nightshade"
+   },
+   {
+    "id": "phantom",
+    "name": "Phantom"
+   }
+  ],
+  "about": "A night-black stalker that is nearly invisible in the dark.",
+  "home": "The Undergarden, with a rarer few in Overworld dark forests.",
+  "breath": "Shadow breath blinds and drains its prey."
+ },
+ {
+  "id": "bone",
+  "name": "Bone",
+  "dark": "#e8e0c8",
+  "glow": "#3a3428",
+  "colors": [
+   {
+    "id": "ossein",
+    "name": "Ossein"
+   },
+   {
+    "id": "marrow",
+    "name": "Marrow"
+   },
+   {
+    "id": "grave",
+    "name": "Grave"
+   },
+   {
+    "id": "lich",
+    "name": "Lich"
+   }
+  ],
+  "about": "A skeletal dragon wrapped in ossified scales.",
+  "home": "The Nether soul valleys, with a rarer few in the Overworld.",
+  "breath": "Bone breath withers anything it hits."
+ },
+ {
+  "id": "plague",
+  "name": "Plague",
+  "dark": "#4a4a1c",
+  "glow": "#9a3a5a",
+  "colors": [
+   {
+    "id": "blight",
+    "name": "Blight"
+   },
+   {
+    "id": "rot",
+    "name": "Rot"
+   },
+   {
+    "id": "pox",
+    "name": "Pox"
+   },
+   {
+    "id": "miasma",
+    "name": "Miasma"
+   }
+  ],
+  "about": "A sickly dragon trailing clouds of spores.",
+  "home": "Swamps, mushroom fields and birch forests.",
+  "breath": "Plague breath starves and weakens anything in its cloud."
+ },
+ {
+  "id": "echo",
+  "name": "Echo",
+  "dark": "#062430",
+  "glow": "#1fd6d6",
+  "colors": [
+   {
+    "id": "sculk",
+    "name": "Sculk"
+   },
+   {
+    "id": "warden",
+    "name": "Warden"
+   },
+   {
+    "id": "resonant",
+    "name": "Resonant"
+   },
+   {
+    "id": "hollow",
+    "name": "Hollow"
+   }
+  ],
+  "about": "A blind dragon that hunts by sound, like a warden with wings.",
+  "home": "The Otherside, with a rarer few in the deep dark.",
+  "breath": "Echo breath is a sonic blast that ignores armor."
+ },
+ {
+  "id": "storm",
+  "name": "Storm",
+  "dark": "#3a4454",
+  "glow": "#c8e0ff",
+  "colors": [
+   {
+    "id": "thunderhead",
+    "name": "Thunderhead"
+   },
+   {
+    "id": "squall",
+    "name": "Squall"
+   },
+   {
+    "id": "monsoon",
+    "name": "Monsoon"
+   },
+   {
+    "id": "tempest",
+    "name": "Tempest"
+   }
+  ],
+  "about": "A crackling dragon that calls rain wherever it flies.",
+  "home": "Plains and savannas.",
+  "breath": "Storm breath hurls foes away and shocks anything wet."
+ },
+ {
+  "id": "solar",
+  "name": "Solar",
+  "dark": "#ffd24a",
+  "glow": "#ff6a1a",
+  "colors": [
+   {
+    "id": "dawn",
+    "name": "Dawn"
+   },
+   {
+    "id": "zenith",
+    "name": "Zenith"
+   },
+   {
+    "id": "corona",
+    "name": "Corona"
+   },
+   {
+    "id": "gilded",
+    "name": "Gilded"
+   }
+  ],
+  "about": "A radiant, golden dragon that glows like the sun.",
+  "home": "The Aether, with a rarer few in deserts and badlands.",
+  "breath": "Solar breath burns the undead and makes foes glow."
+ },
+ {
+  "id": "aurora",
+  "name": "Aurora",
+  "dark": "#0e1a3a",
+  "glow": "#5affb0",
+  "colors": [
+   {
+    "id": "borealis",
+    "name": "Borealis"
+   },
+   {
+    "id": "australis",
+    "name": "Australis"
+   },
+   {
+    "id": "polar",
+    "name": "Polar"
+   },
+   {
+    "id": "rime",
+    "name": "Rime"
+   }
+  ],
+  "about": "Its scales shimmer with the northern lights.",
+  "home": "Snowy tundras and frozen peaks.",
+  "breath": "Aurora breath freezes and dazzles its prey."
+ },
+ {
+  "id": "gale",
+  "name": "Gale",
+  "dark": "#dfeef8",
+  "glow": "#7aa8c8",
+  "colors": [
+   {
+    "id": "zephyr",
+    "name": "Zephyr"
+   },
+   {
+    "id": "cirrus",
+    "name": "Cirrus"
+   },
+   {
+    "id": "cyclone",
+    "name": "Cyclone"
+   },
+   {
+    "id": "kestrel",
+    "name": "Kestrel"
+   }
+  ],
+  "about": "A light, fast dragon that rides the wind.",
+  "home": "The Aether, with a rarer few on windswept hills.",
+  "breath": "Gale breath is a cutting gust that throws foes into the air."
+ },
+ {
+  "id": "chorus",
+  "name": "Chorus",
+  "dark": "#8a5c98",
+  "glow": "#f3dcf7",
+  "colors": [
+   {
+    "id": "blossom",
+    "name": "Blossom"
+   },
+   {
+    "id": "purpur",
+    "name": "Purpur"
+   },
+   {
+    "id": "shulker",
+    "name": "Shulker"
+   },
+   {
+    "id": "pale",
+    "name": "Pale"
+   }
+  ],
+  "about": "A purple dragon that blinks from place to place.",
+  "home": "The End, around chorus forests.",
+  "breath": "Chorus breath teleports whatever it hits."
+ },
+ {
+  "id": "seraph",
+  "name": "Seraph",
+  "dark": "#fffbea",
+  "glow": "#ffd84a",
+  "colors": [
+   {
+    "id": "halo",
+    "name": "Halo"
+   },
+   {
+    "id": "dawnwing",
+    "name": "Dawnwing"
+   },
+   {
+    "id": "zanite",
+    "name": "Zanite"
+   },
+   {
+    "id": "skyroot",
+    "name": "Skyroot"
+   }
+  ],
+  "about": "A winged, haloed dragon of light, deadly to the undead.",
+  "home": "The Aether, high among the floating islands.",
+  "breath": "Seraph breath is holy light that smites the undead."
+ },
+ {
+  "id": "leviathan",
+  "name": "Leviathan",
+  "dark": "#0a1a30",
+  "glow": "#3ac8c8",
+  "colors": [
+   {
+    "id": "trench",
+    "name": "Trench"
+   },
+   {
+    "id": "kraken",
+    "name": "Kraken"
+   },
+   {
+    "id": "glacial",
+    "name": "Glacial"
+   },
+   {
+    "id": "bioluminal",
+    "name": "Bioluminal"
+   }
+  ],
+  "about": "A huge sea serpent-dragon that drags prey into whirlpools.",
+  "home": "Deep and frozen oceans.",
+  "breath": "Leviathan breath pulls foes in and drowns them."
+ },
+ {
+  "id": "gloom",
+  "name": "Gloom",
+  "dark": "#1a2a2e",
+  "glow": "#6affd8",
+  "colors": [
+   {
+    "id": "smog",
+    "name": "Smog"
+   },
+   {
+    "id": "gronglet",
+    "name": "Gronglet"
+   },
+   {
+    "id": "inkcap",
+    "name": "Inkcap"
+   },
+   {
+    "id": "foxfire",
+    "name": "Foxfire"
+   }
+  ],
+  "about": "A pale dragon with a glowing lure, like an anglerfish.",
+  "home": "The Undergarden.",
+  "breath": "Gloom breath blinds and marks its prey with a glow."
+ },
+ {
+  "id": "liminal",
+  "name": "Liminal",
+  "dark": "#d8cc8a",
+  "glow": "#5a5640",
+  "colors": [
+   {
+    "id": "fluorescent",
+    "name": "Fluorescent"
+   },
+   {
+    "id": "static",
+    "name": "Static"
+   },
+   {
+    "id": "vhs",
+    "name": "VHS"
+   },
+   {
+    "id": "poolroom",
+    "name": "Poolroom"
+   }
+  ],
+  "about": "A flat, pale dragon that appears behind you when you look away.",
+  "home": "The Threshold's pale offices and empty halls.",
+  "breath": "Liminal breath flickers the lights and drains the mind."
+ },
+ {
+  "id": "hoard",
+  "name": "Hoard",
+  "dark": "#6a4a1a",
+  "glow": "#ffd23a",
+  "colors": [
+   {
+    "id": "trove",
+    "name": "Trove"
+   },
+   {
+    "id": "tarnish",
+    "name": "Tarnish"
+   },
+   {
+    "id": "sterling",
+    "name": "Sterling"
+   },
+   {
+    "id": "gemhoard",
+    "name": "Gemhoard"
+   }
+  ],
+  "about": "A greedy dragon plated in coins. Its charge steals an item from you.",
+  "home": "The Threshold's endless storage. It hides in piles of chests.",
+  "breath": "Hoard breath is molten gold. Kill it to get your stolen item back."
+ },
+ {
+  "id": "abyssal",
+  "name": "Abyssal",
+  "dark": "#0a1418",
+  "glow": "#29dfeb",
+  "colors": [
+   {
+    "id": "deepdark",
+    "name": "Deepdark"
+   },
+   {
+    "id": "blindgray",
+    "name": "Blindgray"
+   },
+   {
+    "id": "gloaming",
+    "name": "Gloaming"
+   },
+   {
+    "id": "reverb",
+    "name": "Reverb"
+   }
+  ],
+  "about": "An eyeless deep-dark dragon that tracks anyone who doesn't sneak.",
+  "home": "The Otherside.",
+  "breath": "Abyssal breath is a sonic pulse that ignores armor."
+ },
+ {
+  "id": "infernal",
+  "name": "Infernal",
+  "dark": "#1a1010",
+  "glow": "#ff4a0a",
+  "colors": [
+   {
+    "id": "ember",
+    "name": "Ember"
+   },
+   {
+    "id": "blackstone",
+    "name": "Blackstone"
+   },
+   {
+    "id": "hellfire",
+    "name": "Hellfire"
+   },
+   {
+    "id": "brimstone",
+    "name": "Brimstone"
+   }
+  ],
+  "about": "A fireproof dragon of black stone and hellfire.",
+  "home": "The Nether wastes and basalt deltas.",
+  "breath": "Infernal breath scorches armor and sets foes ablaze."
+ },
+ {
+  "id": "soul",
+  "name": "Soul",
+  "dark": "#2a2018",
+  "glow": "#4ae0ff",
+  "colors": [
+   {
+    "id": "wisp",
+    "name": "Wisp"
+   },
+   {
+    "id": "sorrow",
+    "name": "Sorrow"
+   },
+   {
+    "id": "spectral",
+    "name": "Spectral"
+   },
+   {
+    "id": "pallid",
+    "name": "Pallid"
+   }
+  ],
+  "about": "A ghostly blue dragon that heals by burning souls.",
+  "home": "The soul sand valleys of the Nether.",
+  "breath": "Soul breath is blue soul fire that heals the dragon as it burns."
+ },
+ {
+  "id": "fungal",
+  "name": "Fungal",
+  "dark": "#5a0a14",
+  "glow": "#2ab8a0",
+  "colors": [
+   {
+    "id": "crimson",
+    "name": "Crimson"
+   },
+   {
+    "id": "warped",
+    "name": "Warped"
+   },
+   {
+    "id": "shroomlight",
+    "name": "Shroomlight"
+   },
+   {
+    "id": "wart",
+    "name": "Wart"
+   }
+  ],
+  "about": "A mushroom-capped dragon that burrows and spreads spores.",
+  "home": "Crimson and warped forests of the Nether.",
+  "breath": "Fungal breath poisons foes and roots them to the ground."
+ }
+]
