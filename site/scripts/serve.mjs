@@ -17,7 +17,7 @@ createServer(async (req, res) => {
     file ||= join(dir, "404.html");
     const type = TYPES[extname(file)] || "application/octet-stream";
     const zip = /text|json|xml|wasm/.test(type);
-    const body = await readFile(file);
+    const body = await readFile(file).catch(() => "Not found"); // the preview build has no 404 page
     res.writeHead(code, { "content-type": type, ...(zip && { "content-encoding": "gzip" }) });
     res.end(zip ? gzipSync(body, { level: 6 }) : body);
 }).listen(+port, () => console.log(`http://localhost:${port}`));

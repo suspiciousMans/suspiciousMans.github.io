@@ -26,8 +26,7 @@ export default function About() {
                             it ends up written in Rust, because I enjoy fighting the borrow checker more than is probably healthy.
                         </p>
                         <p>
-                            Lately my time goes into <Link to="/dreamscape.html">Dreamscape</Link>, a roguelike about falling asleep, and{" "}
-                            <Link to="/sofy-dragons/">Sofy Dragons</Link>, a Minecraft mod with 25 kinds of dragon in it. Everything I ship is on
+                            Lately my time goes into <Link to="/sofy-dragons/">Sofy Dragons</Link>, a Minecraft mod with 74 kinds of dragon in it. Everything I ship is on
                             the <Link to="/projects.html">Work page</Link>.
                         </p>
                         <p>

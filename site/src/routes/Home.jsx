@@ -4,9 +4,9 @@ import { Stage } from "../room/WatchRoom.jsx";
 import { byId } from "../data/projects.js";
 import features from "../data/features.js";
 import SmartLink from "../components/SmartLink.jsx";
-import Dithered from "../components/Dithered.jsx";
+import Shot from "../components/Shot.jsx";
 
-const PICKS = ["dreamscape", "hex-colony", "autocode"].map((id) => byId[id]);
+const PICKS = ["hex-colony", "autocode", "oxidized"].map((id) => byId[id]);
 
 export default function Home() {
     return (
@@ -23,7 +23,7 @@ export default function Home() {
                     </p>
                     <div className="actions">
                         <Link className="btn btn-primary" to="/projects.html">See the work</Link>
-                        <Link className="btn btn-outline btn-solid" to="/dreamscape.html">Play Dreamscape</Link>
+                        <Link className="btn btn-outline btn-solid" to="/sofy-dragons/">Meet the dragons</Link>
                     </div>
                 </div>
             </Stage>
@@ -32,9 +32,9 @@ export default function Home() {
                 <section className="wrap picks">
                     <h2 className="display display-md">Start with one of these.</h2>
                     <div className="pick-grid">
-                        {PICKS.map((p, i) => (
-                            <SmartLink key={p.id} href={p.href} className={"pick" + (i ? "" : " pick-big")}>
-                                <Dithered src={p.image} ratio={i ? "16 / 9" : "4 / 3"} />
+                        {PICKS.map((p) => (
+                            <SmartLink key={p.id} href={p.href} className="pick">
+                                <Shot src={p.image} />
                                 <span className="pick-name">{p.name}</span>
                                 <span className="pick-line">{p.line}</span>
                                 <span className="pick-tags">{p.tags.join(", ")}</span>
@@ -47,10 +47,10 @@ export default function Home() {
                     <Link to="/sofy-dragons/" className="wrap">
                         <div>
                             <h2 className="display display-md">Sofy Dragons</h2>
-                            <p className="lede">{byId["sofy-dragons"].line} It's getting ready for CurseForge. Until then, you can walk around every one of them here.</p>
+                            <p className="lede">{byId["sofy-dragons"].line} It's getting ready for CurseForge. Until then, every one of them is here to look at.</p>
                             <span className="btn btn-primary">Meet the dragons</span>
                         </div>
-                        <Dithered src="/assets/work/sofy-dragons.webp" ratio="4 / 3" />
+                        <Shot src="/assets/work/sofy-dragons.webp" ratio="4 / 3" />
                     </Link>
                 </section>
 

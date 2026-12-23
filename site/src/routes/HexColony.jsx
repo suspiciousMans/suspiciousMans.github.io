@@ -18,7 +18,7 @@ export default function HexColony() {
                 runs entirely on your machine.
             </PageHead>
             <section className="wrap">
-                <GameFrame src={build("/assets/game/play.html")} title="Hex Colony" poster={byId["hex-colony"].image} start="Start a new colony" note="Needs a mouse and keyboard.">
+                <GameFrame src={build("/assets/game/play.html")} title="Hex Colony" start="Start a new colony" note="Needs a mouse and keyboard.">
                     <a className="btn btn-outline btn-sm" href="https://github.com/suspiciousMans/Hex-Colony-Builds/raw/master/hex-colony.exe">Download for Windows</a>
                     <a className="btn btn-outline btn-sm" href={byId["hex-colony"].source} target="_blank" rel="noopener noreferrer">Source</a>
                 </GameFrame>

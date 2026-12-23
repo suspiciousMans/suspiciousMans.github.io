@@ -8,15 +8,18 @@
 //   verb     what the main link does
 //   play     how to use it: input it needs, download size
 //   source   GitHub link; leave out while the repo is private
+//   image    a picture that looks good as it is; without one it says "Placeholder"
+//   icon     one of the Sofy Dragons icons, for its monitor
+//   hidden   off the site for now
 
 const GH = "https://github.com/suspiciousMans/";
 
-export const projects = [
+const all = [
     {
         id: "dreamscape",
+        hidden: true,
         name: "Dreamscape",
         kind: "Game",
-        image: "/assets/work/dreamscape.webp",
         tags: ["Rust", "WebAssembly", "OpenGL"],
         line: "A PS2-style dream-escape roguelike on my own Rust engine. Sink through generated dreams, collect lucidity shards, wake up.",
         verb: "Play it",
@@ -28,7 +31,6 @@ export const projects = [
         id: "hex-colony",
         name: "Hex Colony",
         kind: "Game",
-        image: "/assets/work/hex-colony.webp",
         tags: ["Rust", "WebAssembly", "SDL2"],
         line: "A turn-based, pixel-art hex colony builder. Place buildings, manage resources, and race to a score target.",
         verb: "Play it",
@@ -41,8 +43,9 @@ export const projects = [
         name: "Sofy Dragons",
         kind: "Minecraft mod",
         image: "/assets/work/sofy-dragons.webp",
+        icon: "egg_dawn",
         tags: ["Java", "NeoForge", "Minecraft"],
-        line: "A Minecraft mod with 25 new kinds of dragon, each in four colors, with their own eggs, armor, breath and homes.",
+        line: "A Minecraft mod with 74 new kinds of dragon to raise, ride, breed and fight, plus lairs, villages, bosses and a story.",
         verb: "Meet them",
         href: "/sofy-dragons/",
     },
@@ -50,7 +53,6 @@ export const projects = [
         id: "autocode",
         name: "AutoCode",
         kind: "Game",
-        image: "/assets/work/autocode.webp",
         tags: ["TypeScript", "JavaScript", "Python"],
         line: "A game you play by writing code. Script a farm, a mining ship, a shop and a factory, then watch your scripts run.",
         verb: "Play it",
@@ -61,7 +63,6 @@ export const projects = [
         id: "gooba",
         name: "Gooba",
         kind: "Tool",
-        image: "/assets/work/gooba.webp",
         tags: ["JavaScript", "Canvas"],
         line: "A retro dithering studio. Turn a photo, GIF or video into crunchy pixel art without it ever leaving your browser.",
         verb: "Use it",
@@ -72,7 +73,6 @@ export const projects = [
         id: "oxidized",
         name: "Oxidized",
         kind: "Language",
-        image: "/assets/work/oxidized.webp",
         tags: ["JavaScript", "Interpreter"],
         line: "A small programming language of my own, with an editor in the browser. It also powers three of the toys in the Lab.",
         verb: "Write some",
@@ -83,7 +83,6 @@ export const projects = [
         id: "battle",
         name: "Battle sim",
         kind: "Fan project",
-        image: "/assets/work/battle.webp",
         tags: ["JavaScript", "Web Worker"],
         line: "Pokémon battles against the computer on Pokémon Showdown's simulator, with a team builder and a damage calculator.",
         verb: "Battle",
@@ -130,4 +129,5 @@ export const more = [
     },
 ];
 
-export const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
+export const projects = all.filter((p) => !p.hidden);
+export const byId = Object.fromEntries(all.map((p) => [p.id, p]));

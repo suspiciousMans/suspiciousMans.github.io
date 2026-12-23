@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import Dithered from "./Dithered.jsx";
 
-// A game in its own frame, behind a poster so nothing downloads until asked.
-export default function GameFrame({ src, title, poster, start, note, children, autoStart = false }) {
+// A game in its own frame, behind a button so nothing downloads until asked.
+export default function GameFrame({ src, title, start, note, children, autoStart = false }) {
     const [on, setOn] = useState(autoStart);
     const [full, setFull] = useState(false);
     const box = useRef(null);
@@ -46,7 +45,7 @@ export default function GameFrame({ src, title, poster, start, note, children, a
                     <iframe ref={frame} src={src} title={title} allow="fullscreen; autoplay; gamepad" onLoad={loaded} />
                 ) : (
                     <button type="button" className="poster" onClick={() => setOn(true)}>
-                        <Dithered src={poster} ratio="auto" eager />
+                        <span className="poster-note">Placeholder</span>
                         <span className="btn btn-primary">{start}</span>
                     </button>
                 )}

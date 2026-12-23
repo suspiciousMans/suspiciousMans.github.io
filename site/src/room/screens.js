@@ -1,6 +1,10 @@
 // Everything drawn on the CRTs in the room. Each screen is a 2D canvas in
 // black and white; the room's shader maps white to the theme's ink.
 import { asset } from "../base.js";
+import items from "../data/sofy-items.json";
+import { drawEye } from "./eye.js";
+
+export { drawEye };
 
 const W = "#fff";
 const TOUCH = matchMedia("(hover: none)").matches;
@@ -15,27 +19,6 @@ export function makeCanvas(w, h) {
 }
 
 const images = new Map();
-// Grayscale copy stretched to the full range, so dark screenshots still read.
-export function levels(im, w = 640) {
-    if (im.gray) return im.gray;
-    const c = makeCanvas(w, Math.round((w * im.naturalHeight) / im.naturalWidth));
-    const x = c.getContext("2d", { willReadFrequently: true });
-    x.drawImage(im, 0, 0, c.width, c.height);
-    const d = x.getImageData(0, 0, c.width, c.height);
-    const p = d.data;
-    const hist = new Uint32Array(256);
-    for (let i = 0; i < p.length; i += 4) hist[(p[i] = (p[i] * 0.3 + p[i + 1] * 0.59 + p[i + 2] * 0.11) | 0)]++;
-    const cut = (p.length / 4) * 0.015;
-    let lo = 0;
-    let hi = 255;
-    for (let s = 0; lo < 200 && (s += hist[lo]) < cut; ) lo++;
-    for (let s = 0; hi > lo + 20 && (s += hist[hi]) < cut; ) hi--;
-    for (let i = 0; i < p.length; i += 4) p[i] = p[i + 1] = p[i + 2] = 255 * Math.min(1, Math.max(0, (p[i] - lo) / (hi - lo))) ** 0.8;
-    x.putImageData(d, 0, 0);
-    im.gray = c;
-    return c;
-}
-
 export function getImage(src, onload) {
     let im = images.get(src);
     if (!im) {
@@ -68,98 +51,53 @@ function fit(ctx, text, max, size, family, weight = "800") {
     } while (ctx.measureText(text).width > max && size > 14);
 }
 
-// ---------- a project's monitor: its picture and its name ----------
+// ---------- a project's monitor: its name, and a picture once there's a good one ----------
 export function drawProject(ctx, p, { hot, t, off }) {
     const { width: w, height: h } = ctx.canvas;
-    ctx.fillStyle = "#000";
+    ctx.fillStyle = hot ? W : "#000";
     ctx.fillRect(0, 0, w, h);
     if (off && !hot) return;
-    const im = p.image && getImage(p.image);
-    if (im?.ready) {
-        cover(ctx, levels(im), 0, 0, w, h - 60);
-    } else if (!p.image) {
-        // No picture on purpose: a locked channel shows static.
-        for (let y = 0; y < h; y += 8)
-            for (let x = 0; x < w; x += 8) {
-                const v = Math.random() * 110;
-                ctx.fillStyle = `rgb(${v},${v},${v})`;
-                ctx.fillRect(x, y, 8, 8);
-            }
-    }
-    const bar = 74;
-    ctx.fillStyle = hot ? W : "#000";
-    ctx.fillRect(0, h - bar, w, bar);
     ctx.fillStyle = hot ? "#000" : W;
     ctx.textBaseline = "middle";
     ctx.textAlign = "left";
-    fit(ctx, p.name.toUpperCase(), w - 40, 58, DISPLAY);
-    ctx.fillText(p.name.toUpperCase(), 20, h - bar / 2 + 3);
+    const icons = p.icon && getImage("/sofy-dragons/items.png");
+    if (icons?.ready) {
+        // one of the mod's own 16 by 16 icons, blown up
+        const i = items.ids.indexOf(p.icon);
+        const s = Math.floor((h - 110) / 16) * 16;
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(icons, (i % items.cols) * 16, Math.floor(i / items.cols) * 16, 16, 16, (w - s) / 2, 14, s, s);
+        ctx.imageSmoothingEnabled = true;
+    } else if (!p.icon) {
+        const inset = 26;
+        ctx.strokeStyle = hot ? "#000" : "#8a8a8a";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(inset, inset, w - inset * 2, h - 110 - inset);
+        ctx.textAlign = "center";
+        fit(ctx, "placeholder", w - inset * 2 - 40, 44, PIXEL, "400");
+        ctx.fillText("placeholder", w / 2, (h - 110 + inset) / 2);
+        ctx.textAlign = "left";
+    }
+    fit(ctx, p.name.toUpperCase(), w - 52, 74, DISPLAY);
+    ctx.fillText(p.name.toUpperCase(), 26, h - 48);
     if (!hot && Math.floor(t * 1.2 + p.name.length) % 2) {
         ctx.beginPath();
-        ctx.arc(w - 26, 28, 9, 0, 7);
+        ctx.arc(w - 30, h - 50, 8, 0, 7);
         ctx.fill();
     }
 }
 
-// ---------- the big monitor ----------
-export function drawEye(ctx, { look, t, blink }) {
+export function drawStatic(ctx) {
     const { width: w, height: h } = ctx.canvas;
-    const cx = w / 2;
-    const cy = h / 2;
-    ctx.fillStyle = "#000";
-    ctx.fillRect(0, 0, w, h);
-    const open = blink;
-    const rx = w * 0.4;
-    const ry = h * 0.33 * open + 2;
-    const lids = () => {
-        ctx.beginPath();
-        ctx.moveTo(cx - rx, cy);
-        ctx.quadraticCurveTo(cx, cy - ry * 2, cx + rx, cy);
-        ctx.quadraticCurveTo(cx, cy + ry * 2, cx - rx, cy);
-        ctx.closePath();
-    };
-    ctx.save();
-    lids();
-    ctx.fillStyle = W;
-    ctx.fill();
-    ctx.clip();
-    const ix = cx + look.x * w * 0.17;
-    const iy = cy + look.y * h * 0.13;
-    const r = h * 0.27;
-    ctx.fillStyle = "#000";
-    ctx.beginPath();
-    ctx.arc(ix, iy, r, 0, 7);
-    ctx.fill();
-    ctx.strokeStyle = W;
-    ctx.lineWidth = 5;
-    for (let i = 0; i < 36; i++) {
-        const a = (i / 36) * Math.PI * 2 + t * 0.06;
-        const a0 = r * (0.56 + 0.05 * Math.sin(i * 7.3));
-        ctx.beginPath();
-        ctx.moveTo(ix + Math.cos(a) * a0, iy + Math.sin(a) * a0);
-        ctx.lineTo(ix + Math.cos(a) * r * 0.9, iy + Math.sin(a) * r * 0.9);
-        ctx.stroke();
-    }
-    ctx.fillStyle = W;
-    ctx.fillRect(ix - r * 0.32, iy - r * 0.42, r * 0.26, r * 0.26);
-    ctx.restore();
-    ctx.lineWidth = 12;
-    ctx.strokeStyle = W;
-    lids();
-    ctx.stroke();
-    // lashes
-    ctx.lineWidth = 9;
-    for (let i = -4; i <= 4; i++) {
-        const u = i / 5;
-        const x = cx + u * rx;
-        const y = cy - ry * (1 - u * u);
-        ctx.beginPath();
-        ctx.moveTo(x, y - 16);
-        ctx.lineTo(x + u * 46, y - 16 - 40 * open);
-        ctx.stroke();
-    }
+    for (let y = 0; y < h; y += 2)
+        for (let x = 0; x < w; x += 2) {
+            const v = Math.random() ** 2 * 170;
+            ctx.fillStyle = `rgb(${v},${v},${v})`;
+            ctx.fillRect(x, y, 2, 2);
+        }
 }
 
+// ---------- the big monitor ----------
 function wrap(ctx, text, max) {
     const out = [];
     let line = "";
@@ -261,7 +199,7 @@ export function labHit(x, y, top, count) {
 }
 
 // ---------- the corkboard ----------
-export function drawCork(ctx, onload) {
+export function drawCork(ctx) {
     const { width: w, height: h } = ctx.canvas;
     ctx.fillStyle = "#4a4a4a";
     ctx.fillRect(0, 0, w, h);
@@ -271,70 +209,48 @@ export function drawCork(ctx, onload) {
         ctx.fillRect(Math.random() * w, Math.random() * h, 3 + Math.random() * 4, 3);
     }
     const pins = [];
-    const photo = (src, label, x, y, s, a) => {
-        const im = getImage(src, onload);
+    const paper = (x, y, pw, ph, a, draw) => {
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(a);
         ctx.fillStyle = "#111";
-        ctx.fillRect(-s / 2 + 10, -s / 2 + 12, s, s * 1.08);
-        ctx.fillStyle = "#e8e8e8";
-        ctx.fillRect(-s / 2, -s / 2, s, s * 1.08);
-        if (im.ready) {
-            cover(ctx, levels(im), -s / 2 + 12, -s / 2 + 12, s - 24, s * 0.78);
-        }
-        ctx.fillStyle = "#000";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.font = `800 ${s * 0.17}px ${DISPLAY}`;
-        ctx.fillText(label, 0, s * 0.46);
-        ctx.restore();
-        pins.push([x, y - s * 0.44]);
-    };
-    const note = (lines, x, y, nw, a) => {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(a);
-        const nh = lines.length * 40 + 44;
-        ctx.fillStyle = "#111";
-        ctx.fillRect(-nw / 2 + 8, -nh / 2 + 10, nw, nh);
+        ctx.fillRect(-pw / 2 + 9, -ph / 2 + 11, pw, ph);
         ctx.fillStyle = "#fff";
-        ctx.fillRect(-nw / 2, -nh / 2, nw, nh);
+        ctx.fillRect(-pw / 2, -ph / 2, pw, ph);
         ctx.fillStyle = "#000";
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
-        ctx.font = `400 27px ${PIXEL}`;
-        lines.forEach((l, i) => ctx.fillText(l, -nw / 2 + 20, -nh / 2 + 42 + i * 40));
+        draw(-pw / 2, -ph / 2);
         ctx.restore();
-        pins.push([x, y - nh / 2 + 10]);
+        pins.push([x, y - ph / 2 + 12]);
     };
-    photo("/assets/work/dreamscape.webp", "DREAMSCAPE", 210, 230, 300, -0.07);
-    photo("/assets/work/hex-colony.webp", "HEX COLONY", 1010, 210, 290, 0.06);
-    photo("/assets/work/autocode.webp", "AUTOCODE", 1000, 600, 270, -0.05);
-    photo("/assets/work/oxidized.webp", "OXIDIZED", 230, 620, 270, 0.08);
-    note(["who keeps", "writing Rust", "at 3 AM?"], 600, 640, 270, -0.03);
-    // the suspect
-    ctx.save();
-    ctx.translate(610, 330);
-    ctx.rotate(0.02);
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(-150, -190, 300, 380);
-    ctx.fillStyle = "#000";
-    ctx.fillRect(-132, -172, 264, 270);
-    ctx.fillStyle = "#ddd";
-    ctx.beginPath();
-    ctx.arc(0, -55, 62, 0, 7);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.ellipse(0, 98, 116, 84, 0, Math.PI, 0);
-    ctx.fill();
-    ctx.fillStyle = "#000";
-    ctx.fillRect(-70, -76, 140, 26);
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.font = `800 62px ${DISPLAY}`;
-    ctx.fillText("SUSPICIOUS", 0, 146);
-    ctx.restore();
-    pins.push([610, 156]);
+    // an index card: a name, and what's known about it
+    const card = (name, facts, x, y, a) =>
+        paper(x, y, 330, 224, a, (l, t) => {
+            fit(ctx, name, 290, 76, DISPLAY);
+            ctx.fillText(name, l + 20, t + 56);
+            ctx.fillRect(l + 20, t + 94, 290, 5);
+            facts.forEach((f, i) => {
+                fit(ctx, f, 290, 44, DISPLAY);
+                ctx.fillText(f, l + 20, t + 132 + i * 48);
+            });
+        });
+    card("HEX COLONY", ["Rust. Hexagons.", "No witnesses."], 205, 180, -0.05);
+    card("SOFY DRAGONS", ["74 kinds.", "All of them watching."], 1020, 180, 0.05);
+    card("AUTOCODE", ["Makes strangers", "write code."], 1000, 590, -0.04);
+    card("OXIDIZED", ["Invented own", "language. Why?"], 210, 610, 0.06);
+    paper(612, 640, 270, 164, -0.03, (l, t) => {
+        ctx.font = `800 44px ${DISPLAY}`;
+        ["Who keeps", "writing Rust", "at 3 AM?"].forEach((f, i) => ctx.fillText(f, l + 20, t + 38 + i * 46));
+    });
+    // the suspect: the same eye as the one on the wall
+    paper(612, 300, 372, 400, 0.02, (l, t) => {
+        const eye = makeCanvas(1024, 772);
+        drawEye(eye.getContext("2d"), { look: { x: 0.5, y: 0.1 }, t: 0, blink: 1 });
+        ctx.drawImage(eye, l + 18, t + 18, 336, 253);
+        ctx.textAlign = "center";
+        fit(ctx, "SUSPICIOUS", 330, 92, DISPLAY);
+        ctx.fillText("SUSPICIOUS", 0, t + 336);
+    });
     return pins;
 }

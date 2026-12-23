@@ -1,6 +1,5 @@
 // Takes the pictures the watch room shows, from the built site itself:
-// an eight-frame strip of every Lab toy, the project thumbnails that aren't
-// game screenshots, and the stills used when WebGL is missing.
+// an eight-frame strip of every Lab toy, the Sofy Dragons pictures, and the stills used when WebGL is missing.
 //
 //   npm run build && node scripts/captures.mjs [toys|work|room]
 // Needs Playwright with Chromium.
@@ -53,7 +52,13 @@ async function save(name, frames, w, h, quality = 0.6) {
 if (!only || only === "toys") {
     const index = await (await fetch(URL_ + "/sitemap.xml")).text();
     const slugs = [...index.matchAll(/\/lab\/([\w-]+)</g)].map((m) => m[1]);
-    const queue = [...slugs];
+    const queue = process.argv[3] ? process.argv[3].split(",") : [...slugs];
+    // Some toys need time, more stirring, or a closer look before they're worth a picture:
+    // [seconds to run first, how much of the stage to keep, strokes with the pointer down, and anything odd]
+    const HELP = {
+        "falling-sand": [1, 0.62, 420, "low"], "gravity": [6, 0.55, 14], "turmites": [16, 0.45, 0], "double-pendulum": [5, 0.6, 0], "pendulum-wave": [9, 0.7, 0],
+        "spirograph": [9, 0.6, 0], "cloth": [1, 0.75, 14], "hex-toy": [0, 0.8, 4, "tap"], "swarm": [2, 0.6, 14], "boids": [9, 0.9, 0], "dither-paint": [0, 0.7, 70], "crystal": [14, 0.6, 0], "ox-1d": [9, 1, 0],
+    };
     await Promise.all([1, 2, 3].map(async () => {
         const page = await browser.newPage({ viewport: { width: 900, height: 900 } });
         await page.addInitScript(mono);
@@ -67,14 +72,20 @@ if (!only || only === "toys") {
             await page.waitForTimeout(700);
             const at = (a) => [b.x + b.width * (0.5 + 0.3 * Math.cos(a)), b.y + b.height * (0.5 + 0.28 * Math.sin(a * 1.3))];
             await page.mouse.move(...at(0));
-            await page.mouse.down();
-            for (let i = 0; i < 14; i++) await page.mouse.move(...at(i * 0.3), { steps: 2 });
-            await page.mouse.up();
+            const [first, keep, strokes, odd] = HELP[slug] || [0, 1, 14];
+            if (strokes) {
+                await page.mouse.down();
+                for (let i = 0; i < strokes; i++) await page.mouse.move(...at(i * 0.3), { steps: 2 });
+                await page.mouse.up();
+            }
+            await page.waitForTimeout(first * 1000);
+            const clip = { x: b.x + (b.width * (1 - keep)) / 2, y: b.y + (b.height * (1 - keep)) / (odd === "low" ? 1 : 2), width: b.width * keep, height: b.height * keep };
             const frames = [];
             for (let i = 0; i < 8; i++) {
-                await page.mouse.move(...at(4.2 + i * 0.45), { steps: 2 });
+                if (odd === "tap") i % 3 || await page.mouse.click(b.x + b.width * (0.4 + i * 0.05), b.y + b.height * 0.5);
+                else await page.mouse.move(...at(4.2 + i * 0.45), { steps: 2 });
                 await page.waitForTimeout(60);
-                frames.push(await stage.screenshot());
+                frames.push(await page.screenshot({ clip }));
             }
             await save(`lab/${slug}.webp`, frames, 240, 180, 0.38);
         }
@@ -83,59 +94,35 @@ if (!only || only === "toys") {
 }
 
 if (!only || only === "work") {
-    const page = await browser.newPage({ viewport: { width: 1200, height: 750 } });
-    const pick = process.argv[3];
-    const shot = async (name, path, before) => {
-        if (pick && pick !== name) return;
-        await page.goto(URL_ + path, { waitUntil: "load" });
-        await page.waitForTimeout(1500);
-        await before?.();
-        await save(`work/${name}.webp`, [await page.screenshot()], 960, 600, 0.75);
-    };
-    await shot("oxidized", "/oxidized/");
-    await shot("gooba", "/gooba/", async () => {
-        const input = page.locator('input[type="file"]').first();
-        await input.setInputFiles(join(out, "../../../assets/img/dreamscape/sky-stairs.jpg"));
-        await page.waitForTimeout(2500);
-    });
-    await shot("hex-colony", "/assets/game/play.html", async () => {
-        await page.keyboard.press("Enter");
-        await page.waitForTimeout(1200);
-    });
-    await shot("battle", "/battle.html", async () => {
-        await page.addStyleTag({ content: ".top, .page-head { display: none !important; }" });
-        await page.getByRole("button", { name: /start|battle/i }).last().click();
-        await page.waitForTimeout(9000);
-        await page.locator(".pk-shell").scrollIntoViewIfNeeded();
-    });
-    await page.setViewportSize({ width: 1200, height: 900 });
-    await page.addInitScript(() => (window.__roomTest = true));
-    const dragon = async (name, w, h, type) => {
-        await page.setViewportSize({ width: w, height: h });
+    // The Sofy Dragons title screen: the bare world for the home page, and the whole thing for link previews.
+    for (const [name, w, h, hide] of [["sofy-dragons.webp", 1200, 900, true], ["sofy-dragons-card.png", 1200, 630, false]]) {
+        const page = await browser.newPage({ viewport: { width: w, height: h } });
+        await page.addInitScript(() => (window.__roomTest = true));
         await page.goto(URL_ + "/sofy-dragons/", { waitUntil: "load" });
-        await page.waitForFunction(() => window.__viewer?.current && window.__viewer.swap >= 1, null, { timeout: 60000 });
-        await page.addStyleTag({ content: ".top, .sofy-info, .sofy-controls, .sofy-step, .sofy-kinds, .sofy-brand, .sofy-name { display: none !important } .sofy-hero { height: 100vh !important; background: #100806 !important } .sofy-hero canvas { inset: 0 !important; height: 100% !important }" });
-        await page.waitForTimeout(600);
-        // hold the frame with the wings spread, a little closer than the page has it
-        await page.evaluate(() => {
-            const v = window.__viewer;
-            cancelAnimationFrame(v.raf);
-            v.loop = () => {};
+        await page.waitForFunction(() => window.__viewers?.find((v) => v.title)?.swap >= 1, null, { timeout: 60000 });
+        await page.addStyleTag({ content: `.mc-hotbar, .mc-foot, .mc-menu, .mc-splash { display: none !important } .mc-title { min-height: 0 !important } .mc-title-in { padding-top: 40px !important } ${hide ? ".mc-title-in { display: none !important }" : ""}` });
+        await page.waitForTimeout(500);
+        await page.evaluate((hide) => {
+            const v = window.__viewers.find((v) => v.title);
+            window.__viewers.forEach((o) => { cancelAnimationFrame(o.raf); o.loop = () => {}; });
             v.reduced = true;
+            v.title = false;
+            v.touched = true;
             v.blend = v.swap = 1;
-            v.yaw = v.yawTo = 0.8;
-            v.pitch = v.pitchTo = 0.2;
-            v.t = 1.5 / 4.6;
-            v.camera.zoom = 1.25;
-            v.camera.updateProjectionMatrix();
+            v.yaw = v.yawTo = 0.62;
+            v.pitch = v.pitchTo = 0.06;
+            v.t = 1.2 / 4.6;
+            v.camera.clearViewOffset();
+            v.camera.fov = hide ? 34 : 38;
+            const { clientWidth, clientHeight } = v.canvas;
+            v.camera.setViewOffset(clientWidth, clientHeight, 0, hide ? 0 : -clientHeight * 0.16, clientWidth, clientHeight);
             v.step(0.016);
-        });
+        }, hide);
         const png = await page.screenshot();
-        if (type === "png") await writeFile(join(out, "work", name), png);
-        else await save(`work/${name}`, [png], w, h, 0.8);
-    };
-    await dragon("sofy-dragons.webp", 960, 640);
-    await dragon("sofy-dragons-card.png", 1200, 630, "png");
+        if (hide) await save("work/" + name, [png], w, h, 0.86);
+        else await writeFile(join(out, "work", name), png);
+        await page.close();
+    }
 }
 
 if (!only || only === "room") {

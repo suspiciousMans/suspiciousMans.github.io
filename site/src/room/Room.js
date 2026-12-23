@@ -9,7 +9,7 @@ import {
     PerspectiveCamera, PlaneGeometry, PointLight, Raycaster, Scene, ShaderMaterial, Shape, SphereGeometry, SpotLight,
     TorusGeometry, TubeGeometry, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget,
 } from "three";
-import { drawBrief, drawCork, drawEye, drawLab, drawProject, getImage, labHit, LAB_ROWS, makeCanvas } from "./screens.js";
+import { drawBrief, drawCork, drawEye, drawLab, drawProject, drawStatic, getImage, labHit, LAB_ROWS, makeCanvas } from "./screens.js";
 
 const V = (x, y, z) => new Vector3(x, y, z);
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
@@ -263,7 +263,14 @@ export class Room {
             m.group.position.set(x, y, -1.38 + (Math.abs(x) > 1.5 ? 0.13 : 0.02));
             m.group.rotation.y = -x * 0.13;
             m.project = p;
-            if (p.image) getImage(p.image, () => this.redraw());
+            if (p.icon) getImage("/sofy-dragons/items.png", () => this.redraw());
+            return m;
+        });
+        // any monitor left over is a dead channel
+        this.dead = slots.slice(this.monitors.length).map(([x, y]) => {
+            const m = this.crt(0.62, 0.46, 128, 95);
+            m.group.position.set(x, y, -1.38 + (Math.abs(x) > 1.5 ? 0.13 : 0.02));
+            m.group.rotation.y = -x * 0.13;
             return m;
         });
         for (const x of [-1.46, -0.72, 0.72, 1.46]) this.add(new BoxGeometry(0.04, 1.5, 0.05), metal, V(x, 1.78, -1.56));
@@ -428,12 +435,12 @@ export class Room {
         tex.colorSpace = LinearSRGBColorSpace;
         tex.anisotropy = 4;
         const redraw = () => {
-            drawCork(c.getContext("2d"), redraw);
+            drawCork(c.getContext("2d"));
             tex.needsUpdate = true;
             this.dirty = true;
         };
         this.redrawCork = redraw;
-        const pins = drawCork(c.getContext("2d"), redraw);
+        const pins = drawCork(c.getContext("2d"));
         this.add(new PlaneGeometry(w, h), new MeshLambertMaterial({ map: tex }), V(0, 0, 0.021), g, { cast: false, pick: { id: "about", label: "About me" } });
         for (const [bw, bh, x, y] of [[w + 0.1, 0.05, 0, h / 2 + 0.02], [w + 0.1, 0.05, 0, -h / 2 - 0.02], [0.05, h, w / 2 + 0.02, 0], [0.05, h, -w / 2 - 0.02, 0]])
             this.add(new BoxGeometry(bw, bh, 0.05), wood, V(x, y, 0.015), g);
@@ -645,6 +652,10 @@ export class Room {
         const hotProject = this.hover?.project || this.focus;
         for (const m of this.monitors) {
             drawProject(m.ctx, m.project, { hot: m.project === hotProject, t, off: this.channels && !this.channels.includes(m.project) });
+            m.tex.needsUpdate = true;
+        }
+        for (const m of this.dead) {
+            drawStatic(m.ctx);
             m.tex.needsUpdate = true;
         }
         if (this.hover?.project || (this.station === "work" && this.focus)) drawBrief(this.big.ctx, hotProject);

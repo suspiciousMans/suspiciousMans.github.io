@@ -11,7 +11,6 @@ import Lab from "./routes/Lab.jsx";
 import About from "./routes/About.jsx";
 import NotFound from "./routes/NotFound.jsx";
 
-const Dreamscape = lazy(() => import("./routes/Dreamscape.jsx"));
 const HexColony = lazy(() => import("./routes/HexColony.jsx"));
 const AutoCode = lazy(() => import("./routes/AutoCode.jsx"));
 const Gooba = lazy(() => import("./routes/Gooba.jsx"));
@@ -49,7 +48,6 @@ export default function App() {
                         <Route path="/lab.html" element={<Lab />} />
                         <Route path="/lab/:slug" element={<LabFeature />} />
                         <Route path="/about.html" element={<About />} />
-                        <Route path="/dreamscape.html" element={<Dreamscape />} />
                         <Route path="/hex-colony.html" element={<HexColony />} />
                         <Route path="/autocode.html" element={<AutoCode />} />
                         <Route path="/gooba.html" element={<Gooba />} />

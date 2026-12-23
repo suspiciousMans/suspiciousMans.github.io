@@ -15,7 +15,6 @@ export const pages = [
     { path: "/play.html", title: "Play | suspiciousMans", description: "Everything here that runs in your browser, with the controls and download size for each." },
     { path: "/lab.html", title: "The Lab | suspiciousMans", description: "27 small interactive experiments: automata, fluids, fractals, cloth, sand and a few you write yourself." },
     { path: "/about.html", title: "About | suspiciousMans", description: "Rust, game dev and web. Who is behind all of this, and where to find me." },
-    { path: "/dreamscape.html", title: "Dreamscape | suspiciousMans", description: "A PS2-style dream-escape roguelike on my own Rust engine, playable in the browser." },
     { path: "/hex-colony.html", title: "Hex Colony | suspiciousMans", description: "A turn-based, pixel-art hex colony builder written in Rust. Play it in your browser." },
     { path: "/autocode.html", title: "AutoCode | suspiciousMans", description: "Write real JavaScript or Python to run a farm, a mining ship, a shop and a factory." },
     { path: "/gooba.html", title: "Gooba | suspiciousMans", description: "A retro dithering studio for photos, GIFs and video. Nothing you add leaves your browser." },
@@ -23,8 +22,8 @@ export const pages = [
     { path: "/logistica.html", title: "Logistica | suspiciousMans", description: "A gate-level logic simulator. Password required.", noindex: true },
     {
         path: "/sofy-dragons/",
-        title: "Sofy Dragons: 25 new dragons for Minecraft",
-        description: "A Minecraft 1.21.1 mod for NeoForge and Ice and Fire CE. Look at all 25 kinds of dragon in 3D, in every color.",
+        title: "Sofy Dragons: 74 new dragons for Minecraft",
+        description: "A Minecraft 1.21.1 mod for NeoForge and Ice and Fire CE. See all 74 kinds of dragon in 3D, and everything the mod does.",
         image: "/assets/work/sofy-dragons-card.png",
     },
     ...features.map((f) => ({ path: `/lab/${f.slug}`, title: `${f.name} | The Lab | suspiciousMans`, description: f.blurb })),

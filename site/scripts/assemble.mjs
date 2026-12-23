@@ -16,11 +16,10 @@ const preview = process.argv[2] === "preview";
 const out = join(site, preview ? "dist-preview" : "dist");
 const copy = (from, to = from) => cp(join(root, from), join(out, to), { recursive: true });
 
-await copy("assets/img/dreamscape");
 for (const f of ["og-default.png"]) await copy("assets/img/" + f);
 await copy("gooba");
 await copy("oxidized");
-await copy("dreamscape");
+// Dreamscape is off the site for now: put back copy("dreamscape"), its route and its page to return it.
 await copy("logistica");
 for (const f of ["hex-colony.js", "hex-colony_bg.wasm"]) if (existsSync(join(root, "assets/game", f))) await copy("assets/game/" + f);
 
@@ -28,7 +27,7 @@ if (preview) {
     // Private and temporary, so no analytics.
     const file = join(out, "index.html");
     const html = (await readFile(file, "utf8")).replace(/ crossorigin(?= (src|href)="\.)/g, "").replace(/\s*<!-- Cloudflare Web[^]*?End Cloudflare[^]*?-->/, "");
-    await writeFile(file, html.replace("<!--meta-->", '<meta name="description" content="Preview of the rebuilt suspiciousMans site. Not live." />\n    <meta name="robots" content="noindex" />\n    <meta name="claude:search" content="Preview of a rebuilt personal portfolio website. The home page is a dithered 3D watch room with monitors for each game and tool, a lab terminal with 27 small interactive toys, and a page of 25 Minecraft dragons to turn around in 3D." />'));
+    await writeFile(file, html.replace("<!--meta-->", '<meta name="description" content="Preview of the rebuilt suspiciousMans site. Not live." />\n    <meta name="robots" content="noindex" />\n    <meta name="claude:search" content="Preview of a rebuilt personal portfolio website. The home page is a dithered 3D watch room with monitors for each game and tool, a lab terminal with 27 small interactive toys, and a Minecraft-style page with 74 dragons to turn around in 3D." />'));
 } else {
     for (const dir of ["assets/game", "autocode", "tasks-97b57abb"]) await copy(dir);
     await copy("CNAME");

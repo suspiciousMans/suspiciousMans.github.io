@@ -1,6 +1,7 @@
+// Off the site for now. Nothing links here; see scripts/assemble.mjs to bring it back.
 import PageHead from "../components/PageHead.jsx";
 import GameFrame from "../components/GameFrame.jsx";
-import Dithered from "../components/Dithered.jsx";
+import Shot from "../components/Shot.jsx";
 import { byId } from "../data/projects.js";
 import { build } from "../base.js";
 import { Keys } from "./HexColony.jsx";
@@ -107,7 +108,7 @@ function Gallery({ title, items }) {
             <ul className="shots">
                 {items.map((d) => (
                     <li key={d.slug} tabIndex={0}>
-                        <Dithered src={`/assets/img/dreamscape/${d.slug}.jpg`} alt={`The ${d.name} dream`} ratio="16 / 9" />
+                        <Shot src={`/assets/img/dreamscape/${d.slug}.jpg`} ratio="16 / 9" />
                         <h3>{d.name}</h3>
                         <p>{d.note}</p>
                     </li>
@@ -125,7 +126,7 @@ export default function Dreamscape() {
                 wake up, or refuse the wake door and go deeper. A PS2-style roguelike, built on my own Rust engine.
             </PageHead>
             <section className="wrap">
-                <GameFrame src={build(`/dreamscape/index.html?v=${DREAMSCAPE_VERSION}`)} title="Dreamscape" poster={byId.dreamscape.image} start="Fall asleep" note="Needs a keyboard or a controller.">
+                <GameFrame src={build(`/dreamscape/index.html?v=${DREAMSCAPE_VERSION}`)} title="Dreamscape" start="Fall asleep" note="Needs a keyboard or a controller.">
                     <a className="btn btn-outline btn-sm" href={REPO} target="_blank" rel="noopener noreferrer">Source</a>
                 </GameFrame>
             </section>

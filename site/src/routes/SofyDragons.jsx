@@ -304,7 +304,7 @@ function Hotbar() {
 
 export default function SofyDragons() {
     const [kind, setKind] = useState(FIRST);
-    const vars = useMemo(() => ({ ...wallVars(), "--items": `url(${asset("/sofy-dragons/items.png")})`, "--cols": items.cols, "--rows": items.rows }), []);
+    const vars = useMemo(() => ({ ...wallVars(), "--items": `url(${new URL(asset("/sofy-dragons/items.png"), document.baseURI).href})`, "--cols": items.cols, "--rows": items.rows }), []);
     const see = useCallback((k) => {
         setKind(k);
         goTo("dragons");

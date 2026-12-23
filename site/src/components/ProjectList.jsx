@@ -1,5 +1,5 @@
 import SmartLink from "./SmartLink.jsx";
-import Dithered from "./Dithered.jsx";
+import Shot from "./Shot.jsx";
 
 export default function ProjectList({ items, play }) {
     return (
@@ -7,7 +7,7 @@ export default function ProjectList({ items, play }) {
             {items.map((p) => (
                 <li key={p.id}>
                     <SmartLink href={p.href} className="plist-shot" tabIndex={-1} aria-hidden="true">
-                        {p.image ? <Dithered src={p.image} /> : <span className="static-shot">Locked</span>}
+                        <Shot src={p.image} />
                     </SmartLink>
                     <div className="plist-copy">
                         <h2><SmartLink href={p.href}>{p.name}</SmartLink></h2>
